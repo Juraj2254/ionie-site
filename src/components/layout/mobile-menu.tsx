@@ -32,7 +32,7 @@ export function MobileMenu({ items, cta }: MobileMenuProps) {
   return (
     <Sheet open={open} onOpenChange={setOpen}>
       <SheetTrigger asChild>
-        <Button variant="outline" size="icon" className="size-11 md:hidden" aria-label="Otvori izbornik">
+        <Button variant="outline" size="icon" className="size-11 lg:hidden" aria-label="Otvori izbornik">
           <MenuIcon />
         </Button>
       </SheetTrigger>
