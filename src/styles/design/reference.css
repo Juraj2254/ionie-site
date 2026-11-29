@@ -1,0 +1,28 @@
+/* /reference/ page-only styles. Shared system lives in /assets/site.css. */
+.ref-intro { min-height: 280px; justify-content: space-between; }
+.ref-intro .t-lead { max-width: 34ch; }
+.ref-role { min-height: 280px; justify-content: flex-end; gap: 4px; }
+.ref-role .t-body { margin-bottom: 16px; color: var(--c-ash); }
+.ref-jump { display: flex; justify-content: space-between; align-items: center; width: 100%; min-height: 44px; color: inherit; text-decoration: none; transition: transform var(--dur-fast, .15s) var(--ease-out, ease-out); }
+.ref-jump:hover, .ref-jump:focus-visible { transform: translateX(4px); text-decoration: underline; text-underline-offset: 4px; }
+@media (prefers-reduced-motion: reduce) { .ref-jump:hover, .ref-jump:focus-visible { transform: none; } }
+html { scroll-padding-top: 88px; }
+.ref-stage { position: relative; overflow: hidden; padding: 40px 40px 0; min-height: 520px; display: block; }
+.tile.ref-stage .ref-desk { position: relative; z-index: 1; display: block; width: 100%; height: auto; aspect-ratio: 1440 / 900; object-fit: cover; object-position: top; transition: translate var(--dur-base, .3s) var(--ease-out, ease-out); }
+.tile.ref-stage .ref-phone { z-index: 2; position: absolute; right: 40px; bottom: -40px; width: 22%; max-width: 200px; height: auto; aspect-ratio: 390 / 844; object-fit: cover; object-position: top; border: 6px solid var(--c-ink); border-radius: 22px; transition: translate var(--dur-base, .3s) var(--ease-out, ease-out); }
+.ref-stage:hover .ref-desk { translate: 0 -6px; }
+.ref-stage:hover .ref-phone { translate: 0 -10px; }
+.tile.ref-stage .ref-phone { transition: translate var(--dur-base, .3s) var(--ease-out, ease-out); will-change: transform; }
+.ref-info { gap: 20px; justify-content: space-between; }
+.ref-info ul { padding-left: 1.1em; display: grid; gap: 6px; }
+.ref-meta { padding-top: 12px; }
+.ref-link { display: inline-flex; align-items: center; min-height: 44px; color: inherit; font-weight: 600; text-underline-offset: 4px; }
+.ref-cta { min-height: 260px; justify-content: space-between; align-items: flex-start; gap: 24px; }
+@media (max-width: 800px) {
+  .ref-intro, .ref-role { min-height: 0; }
+  .ref-stage { padding: 20px 20px 0; min-height: 0; }
+  .tile.ref-stage .ref-phone { z-index: 2; right: 20px; bottom: -24px; width: 30%; border-width: 4px; border-radius: 14px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ref-stage:hover .ref-desk { translate: none; } .ref-stage:hover .ref-phone { translate: none; }
+}

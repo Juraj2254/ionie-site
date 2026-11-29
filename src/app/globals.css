@@ -1,0 +1,11 @@
+/*
+ * Tailwind stays in the toolchain for future work, but without preflight:
+ * the ported design ships its own reset in site.css, and preflight would fight it.
+ * The theme and utilities layers emit nothing until a utility is used.
+ */
+@layer theme, base, components, utilities;
+@import "tailwindcss/theme.css" layer(theme);
+@import "tailwindcss/utilities.css" layer(utilities);
+
+/* Shared design system, verbatim from owner-2 @ 2889dbf (font src switched to woff2). */
+@import "../styles/design/site.css";
