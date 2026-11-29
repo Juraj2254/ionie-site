@@ -48,14 +48,29 @@
     nodes.forEach((n) => io.observe(n));
   };
   /* Looping videos rest when the visitor asks for less motion */
+  /* Next.js port fix round: a loop plays only while it is on screen and the tab is
+     visible; under reduced motion it never starts and the poster stays. */
   document.querySelectorAll("video[loop]").forEach((v) => {
+    v.muted = true;
     if (reduce.matches) {
       v.pause();
       v.removeAttribute("autoplay");
-    } else {
-      v.muted = true;
-      v.play().catch(() => {});
+      return;
     }
+    let onScreen = !("IntersectionObserver" in window);
+    const sync = () => {
+      if (onScreen && !document.hidden && !reduce.matches) v.play().catch(() => {});
+      else v.pause();
+    };
+    if (!onScreen) {
+      new IntersectionObserver((entries) => {
+        onScreen = entries.some((e) => e.isIntersecting);
+        sync();
+      }, { rootMargin: "200px 0px" }).observe(v);
+    }
+    document.addEventListener("visibilitychange", sync);
+    if (reduce.addEventListener) reduce.addEventListener("change", sync);
+    sync();
   });
 
   reveal();

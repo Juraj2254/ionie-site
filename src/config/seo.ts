@@ -5,8 +5,8 @@ import type { Metadata } from "next";
  * `/` and `/privatnost`: team-inputs/seo-content.md (verbatim).
  * `/usluge`, `/reference`, `/kontakt`: seo-content.md predates these pages, so title and
  * description come verbatim from the frozen design's own <title> / <meta name="description">.
- * og:image is left out until /og/ionie-og-1200x630.jpg exists (seo-content.md TODO); a tag
- * pointing at a missing file would be worse than none.
+ * og:image is the static card public/og/ionie-og-1200x630.jpg (scripts/build-og.mjs).
+ * No prices anywhere (Juraj 22:02: "makni cijene sa stranice"): not in descriptions, OG or JSON-LD.
  */
 export const SITE_ORIGIN = "https://ionie.io";
 
@@ -20,9 +20,9 @@ export const pages = {
       "Izrada web stranica, video, mreže i oglasi — u ionieu radimo cijeli put do upita. Brzo, uz AI, dovršeno rukom. Napišite što trebate. Odgovaramo e-mailom.",
   },
   "/usluge": {
-    title: "Usluge i cijene · ionie",
+    title: "Usluge · ionie",
     description:
-      "Web od 750 €. Cijeli put do upita, sa stranicom, videom, mrežama, oglasima i prihvatom upita, od 1.690 €. Cijene su konačne, s PDV-om.",
+      "Web ili cijeli put do upita: stranica, video, mreže, oglasi i prihvat upita. Cijenu dobivate u ponudi nakon kratkog razgovora.",
   },
   "/reference": {
     title: "Reference — ionie",
@@ -41,6 +41,50 @@ export const pages = {
 
 export type PagePath = keyof typeof pages;
 
+export const OG_IMAGE = {
+  url: `${SITE_ORIGIN}/og/ionie-og-1200x630.jpg`,
+  width: 1200,
+  height: 630,
+  alt: "ionie — Prodajni prostor, online.",
+} as const;
+
+/**
+ * JSON-LD for `/`: Organization + WebSite from seo-content.md, minus the "studio" wording
+ * (Juraj banned studio framing) and minus anything not in the sources: no address, e-mail,
+ * phone, founding date, sameAs, offers or prices. The description is the home hero lead.
+ */
+export const homeJsonLd = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": `${SITE_ORIGIN}/#organization`,
+      name: "ionie",
+      url: `${SITE_ORIGIN}/`,
+      description: "Radimo cijeli put do upita: stranicu, video, mreže i oglase.",
+      founder: { "@type": "Person", name: "Juraj Vešligaj" },
+      logo: {
+        "@type": "ImageObject",
+        "@id": `${SITE_ORIGIN}/#logo`,
+        url: `${SITE_ORIGIN}/og/logo-lockup.png`,
+        contentUrl: `${SITE_ORIGIN}/og/logo-lockup.png`,
+        width: 1024,
+        height: 305,
+        caption: "ionie",
+      },
+      image: { "@type": "ImageObject", url: OG_IMAGE.url, width: OG_IMAGE.width, height: OG_IMAGE.height },
+    },
+    {
+      "@type": "WebSite",
+      "@id": `${SITE_ORIGIN}/#website`,
+      url: `${SITE_ORIGIN}/`,
+      name: "ionie",
+      inLanguage: "hr",
+      publisher: { "@id": `${SITE_ORIGIN}/#organization` },
+    },
+  ],
+} as const;
+
 export function pageMetadata(path: PagePath): Metadata {
   const { title, description } = pages[path];
   const url = `${SITE_ORIGIN}${path === "/" ? "/" : path}`;
@@ -48,7 +92,7 @@ export function pageMetadata(path: PagePath): Metadata {
     title: { absolute: title },
     description,
     alternates: { canonical: url, languages: { hr: url, "x-default": url } },
-    openGraph: { type: "website", locale: "hr_HR", siteName: "ionie", url, title, description },
-    twitter: { title, description },
+    openGraph: { type: "website", locale: "hr_HR", siteName: "ionie", url, title, description, images: [OG_IMAGE] },
+    twitter: { card: "summary_large_image", title, description, images: [{ url: OG_IMAGE.url, alt: OG_IMAGE.alt }] },
   };
 }

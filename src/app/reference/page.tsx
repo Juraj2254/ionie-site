@@ -46,7 +46,8 @@ export default function ReferencePage() {
               alt="Naslovnica pd-aktivnatura.hr na računalu: planinski vrhovi pod oblacima i naslov Otkrij prirodu s nama."
               width="1440"
               height="900"
-              loading="lazy"
+              loading="eager"
+              fetchPriority="high"
             />{" "}
             <img
               className="ref-phone"

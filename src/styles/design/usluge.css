@@ -143,3 +143,7 @@
   .skip { left: 44px; }
 }
 .board + .board.u-own { padding-top: 8px; }
+
+/* Post-port fixes (2026-11-29): the hero tiles now show the delivery time in words instead of a
+   price (Juraj 22:02). The figure may wrap and is sized by its tile, so nothing clips down to 320px. */
+.u-price .u-fig { white-space: normal; font-size: clamp(1.75rem, 19cqi, 6.25rem); overflow-wrap: anywhere; }

@@ -17,12 +17,12 @@ export default function UslugePage() {
           <div className="tile is-paper u-hero-main" data-reveal="0">
             {" "}
             <h1 id="u-title" className="t-display u-display">
-              Usluge i cijene
+              Usluge
             </h1>{" "}
             <p className="t-lead u-lead">
               Radimo stranicu, ili cijeli put do upita: stranicu, video, mreže, oglase i prihvat upita.
             </p>{" "}
-            <p className="t-body">Cijene su konačne, s PDV-om.</p>{" "}
+            <p className="t-body">Cijenu dobivate u ponudi nakon kratkog razgovora.</p>{" "}
             <a className="btn" href="/kontakt">
               Javite se<span aria-hidden="true">→</span>
             </a>{" "}
@@ -30,8 +30,8 @@ export default function UslugePage() {
           <a className="tile is-ink u-price" href="#web" data-reveal="1">
             {" "}
             <span className="u-fig">
-              <span className="u-od">od</span>
-              {" 750 €"}
+              <span className="u-od">oko</span>
+              {" 3\u00a0tjedna"}
             </span>{" "}
             <span className="t-h3 u-price-name">
               {"Web, samo stranica "}
@@ -40,7 +40,7 @@ export default function UslugePage() {
           </a>{" "}
           <a className="tile is-signal u-price" href="#cijeli-put" data-reveal="2">
             {" "}
-            <span className="u-fig">1.690 €</span>{" "}
+            <span className="u-fig">{"6\u00a0tjedana"}</span>{" "}
             <span className="t-h3 u-price-name">
               {"Cijeli put do upita "}
               <span aria-hidden="true">↓</span>
@@ -72,11 +72,12 @@ export default function UslugePage() {
                 Web
               </h3>{" "}
               <p className="t-lead">Samo stranica, gotova za oko 3 tjedna od dana kad su materijali potpuni.</p>{" "}
-              <p className="u-big">
-                <span className="u-od">od</span>
-                {" 750 €"}
+              <p className="t-body offer">
+                Cijenu dobivate u ponudi nakon kratkog razgovora.{" "}
+                <a href="/kontakt">
+                  Javite se<span aria-hidden="true">→</span>
+                </a>
               </p>{" "}
-              <p className="t-body">Uvodna cijena. Zatim 990 €, pa 1.190 €.</p>{" "}
               <ul className="u-list t-body">
                 {" "}
                 <li>
@@ -107,8 +108,12 @@ export default function UslugePage() {
               <p className="t-lead">
                 Stranica, video, mreže, oglasi i prihvat upita, za 6 tjedana od potpunih materijala.
               </p>{" "}
-              <p className="u-big">1.690 €</p>{" "}
-              <p className="t-body">Uvodna cijena za prva 3 klijenta. Zatim 2.190 €.</p>{" "}
+              <p className="t-body offer">
+                Cijenu dobivate u ponudi nakon kratkog razgovora.{" "}
+                <a href="/kontakt">
+                  Javite se<span aria-hidden="true">→</span>
+                </a>
+              </p>{" "}
               <dl className="u-parts t-body">
                 {" "}
                 <div>
@@ -214,10 +219,6 @@ export default function UslugePage() {
             <h3 id="care-h" className="t-h3">
               Mjesečna briga
             </h3>{" "}
-            <p className="u-big u-big-s">
-              {"79 € "}
-              <span className="u-per">mjesečno</span>
-            </p>{" "}
             <ul className="u-list t-body">
               {" "}
               <li>
@@ -230,19 +231,30 @@ export default function UslugePage() {
               <li>Nove stranice, novi video i nove oglasne kampanje nisu uključeni.</li>{" "}
               <li>Otkaz s obje strane uz 30 dana najave.</li>{" "}
             </ul>{" "}
+            <p className="t-body offer offer-end">
+              Cijenu dobivate u ponudi nakon kratkog razgovora.{" "}
+              <a href="/kontakt">
+                Javite se<span aria-hidden="true">→</span>
+              </a>
+            </p>
           </article>{" "}
           <article className="tile is-line u-shoot" aria-labelledby="shoot-h" data-reveal="2">
             {" "}
             <h3 id="shoot-h" className="t-h3">
               Snimanje na terenu
             </h3>{" "}
-            <p className="u-big u-big-s">390 €</p>{" "}
             <ul className="u-list t-body">
               {" "}
               <li>Do 4 sata na terenu, za dodatni materijal za video u cijelom putu.</li> <li>Nije dio Weba.</li>{" "}
               <li>Put i vrijeme izvan Zagreba dogovaramo, s cijenom, prije dolaska.</li>{" "}
               <li>Ako nema dolaska, video radimo od materijala koji pošaljete.</li>{" "}
             </ul>{" "}
+            <p className="t-body offer offer-end">
+              Cijenu dobivate u ponudi nakon kratkog razgovora.{" "}
+              <a href="/kontakt">
+                Javite se<span aria-hidden="true">→</span>
+              </a>
+            </p>
           </article>{" "}
         </section>{" "}
         <section id="proces" className="board u-steps" aria-labelledby="proces-h">
@@ -305,7 +317,7 @@ export default function UslugePage() {
               <div className="faq-a">
                 <div>
                   <p className="t-body">
-                    Možete. Ako prijeđete unutar 6 mjeseci od objave, 750 € koje ste platili za Web uračunava se u
+                    Možete. Ako prijeđete unutar 6 mjeseci od objave, iznos koji ste platili za Web uračunava se u
                     cijenu cijelog puta koja je vrijedila kad ste kupili Web. Postojeću stranicu nadograđujemo, ne
                     radimo je ispočetka.
                   </p>
@@ -333,7 +345,7 @@ export default function UslugePage() {
                 <div>
                   <p className="t-body">
                     Video radimo uz AI od materijala koji pošaljete. Ako treba više materijala, možete dodati snimanje
-                    na terenu za 390 €.
+                    na terenu.
                   </p>
                 </div>
               </div>
@@ -345,8 +357,8 @@ export default function UslugePage() {
               <div className="faq-a">
                 <div>
                   <p className="t-body">
-                    Na cijelom putu 30 dana ispravljamo greške nakon objave. Ako želite, nastavljamo s Mjesečnom brigom
-                    za 79 € mjesečno. Obnove hostinga i domene ostaju na vama.
+                    Na cijelom putu 30 dana ispravljamo greške nakon objave. Ako želite, nastavljamo s Mjesečnom brigom.
+                    Obnove hostinga i domene ostaju na vama.
                   </p>
                 </div>
               </div>

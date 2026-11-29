@@ -118,7 +118,8 @@ export default function KontaktPage() {
               <span className="k-mark" aria-hidden="true" /> <h2 className="t-h3">Prijedlog paketa</h2>
             </div>{" "}
             <p className="t-body">
-              Iz vaše poruke predložimo Web, Cijeli put ili mjesečnu brigu, po cijenama s popisa usluga.
+              Iz vaše poruke predložimo Web, Cijeli put ili mjesečnu brigu. Cijenu dobivate u ponudi nakon kratkog
+              razgovora.
             </p>{" "}
           </article>{" "}
           <article className="tile is-line k-step" data-reveal="3">
@@ -130,35 +131,6 @@ export default function KontaktPage() {
               Web je gotov oko tri tjedna nakon što stignu svi materijali. Cijeli put traje šest tjedana.
             </p>{" "}
           </article>{" "}
-        </section>{" "}
-        <section className="board k-prices" aria-labelledby="k-prices-title">
-          {" "}
-          <h2 id="k-prices-title" className="tile is-paper k-prices-head t-h" data-reveal="0">
-            Cijene, s PDV-om
-          </h2>{" "}
-          <div className="k-price-grid" data-ui="">
-            {" "}
-            <a className="tile k-price" href="/usluge" data-reveal="1">
-              {" "}
-              <h3 className="k-price-name">Web</h3> <p className="k-price-num">od 750 €</p>{" "}
-              <p className="t-small">Stranica, bez videa rađenog uz AI.</p>{" "}
-            </a>{" "}
-            <a className="tile is-tint k-price" href="/usluge" data-reveal="2">
-              {" "}
-              <h3 className="k-price-name">Cijeli put</h3> <p className="k-price-num">1.690 €</p>{" "}
-              <p className="t-small">Uvodna cijena za prva 3 klijenta, zatim 2.190 €.</p>{" "}
-            </a>{" "}
-            <a className="tile is-line k-price" href="/usluge" data-reveal="3">
-              {" "}
-              <h3 className="k-price-name">Mjesečna briga</h3> <p className="k-price-num">79 € mjesečno</p>{" "}
-              <p className="t-small">Izmjene sadržaja, cijena i ponuda, sitni popravci.</p>{" "}
-            </a>{" "}
-            <a className="tile is-paper k-price" href="/usluge" data-reveal="4">
-              {" "}
-              <h3 className="k-price-name">Snimanje na terenu</h3> <p className="k-price-num">390 €</p>{" "}
-              <p className="t-small">Do 4 sata na lokaciji. Put izvan Zagreba javimo unaprijed.</p>{" "}
-            </a>{" "}
-          </div>{" "}
         </section>{" "}
         <section className="board k-work" aria-labelledby="k-work-title">
           {" "}

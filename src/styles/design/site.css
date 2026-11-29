@@ -440,3 +440,13 @@ a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visib
   .scroll-type p { transform: none !important; }
   .btn, .krn-cta, .tile { transition: none; }
 }
+
+/* ---- Post-port fixes (Next.js port, 2026-11-29) ---- */
+/* Long words (translations, Croatian compounds) wrap inside their tile instead of being clipped. */
+h1, h2, h3, .t-display, .t-h, .t-h3, .t-slogan { overflow-wrap: anywhere; hyphens: auto; }
+.t-slogan span { white-space: normal; }
+/* "Cijenu dobivate u ponudi…" line that replaced the prices (Juraj 22:02) */
+.offer { margin: 0; max-width: 60ch; }
+.offer a { color: inherit; font-weight: 600; text-decoration: underline; text-underline-offset: 0.18em; white-space: nowrap; }
+.offer a span { display: inline-block; margin-left: 0.3em; }
+.offer-end { margin-top: auto; padding-top: 16px; }

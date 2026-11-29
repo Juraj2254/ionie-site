@@ -3,7 +3,7 @@ import Script from "next/script";
 
 import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
-import { pageMetadata } from "@/config/seo";
+import { homeJsonLd, pageMetadata } from "@/config/seo";
 import "@/styles/design/home.css";
 
 export const metadata = pageMetadata("/");
@@ -11,6 +11,10 @@ export const metadata = pageMetadata("/");
 export default function HomePage() {
   return (
     <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(homeJsonLd).replace(/</g, "\\u003c") }}
+      />
       <SiteHeader skipTo="#hero" />
       <section id="hero" className="board" aria-label="ionie">
         {" "}
@@ -105,7 +109,13 @@ export default function HomePage() {
               <li>Jedan smjer dizajna i dva kruga izmjena.</li>{" "}
               <li>Kratka kontrolna lista pred objavu: DNS, provjera obrasca, provjera na telefonu.</li>{" "}
             </ul>{" "}
-            <p className="price">od 750 €, oko 3 tjedna od potpunih materijala.</p>{" "}
+            <p className="price">Oko 3 tjedna od potpunih materijala.</p>{" "}
+            <p className="t-body offer">
+              Cijenu dobivate u ponudi nakon kratkog razgovora.{" "}
+              <a href="/kontakt">
+                Javite se<span aria-hidden="true">→</span>
+              </a>
+            </p>{" "}
           </article>{" "}
           <article className="tile pkg is-ink2" data-reveal="2">
             {" "}
@@ -128,7 +138,13 @@ export default function HomePage() {
                 obnove ostaju na vama.
               </li>{" "}
             </ul>{" "}
-            <p className="price">1.690 € uvodna cijena za prva 3 klijenta, zatim 2.190 €. 6 tjedana.</p>{" "}
+            <p className="price">6 tjedana od potpunih materijala.</p>{" "}
+            <p className="t-body offer">
+              Cijenu dobivate u ponudi nakon kratkog razgovora.{" "}
+              <a href="/kontakt">
+                Javite se<span aria-hidden="true">→</span>
+              </a>
+            </p>{" "}
           </article>{" "}
         </div>{" "}
         <article className="tile addon is-tint" data-reveal="3">
@@ -149,7 +165,12 @@ export default function HomePage() {
             </li>{" "}
             <li>Otkaz s obje strane uz 30 dana najave.</li>{" "}
           </ul>{" "}
-          <p className="price">79 € mjesečno.</p>{" "}
+          <p className="t-body offer offer-end">
+            Cijenu dobivate u ponudi nakon kratkog razgovora.{" "}
+            <a href="/kontakt">
+              Javite se<span aria-hidden="true">→</span>
+            </a>
+          </p>{" "}
         </article>{" "}
         <article className="tile addon is-line" data-reveal="4">
           {" "}
@@ -164,7 +185,12 @@ export default function HomePage() {
             <li>Nije cjelovito fotografsko ili filmsko snimanje, i nije dio usluge koja pokriva samo stranicu.</li>{" "}
             <li>Ako nema dolaska, cijeli put i dalje radimo od materijala koji pošaljete.</li>{" "}
           </ul>{" "}
-          <p className="price">390 €, do 4 sata na terenu.</p>{" "}
+          <p className="t-body offer offer-end">
+            Cijenu dobivate u ponudi nakon kratkog razgovora.{" "}
+            <a href="/kontakt">
+              Javite se<span aria-hidden="true">→</span>
+            </a>
+          </p>{" "}
         </article>{" "}
       </section>{" "}
       <section className="cta-row" aria-label="Javite se">
@@ -201,7 +227,7 @@ export default function HomePage() {
             muted
             loop
             playsInline
-            preload="metadata"
+            preload="none"
             poster="/img/adriatic-waves-poster.jpg"
             width="608"
             height="1080"
