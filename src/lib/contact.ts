@@ -1,20 +1,20 @@
 import { z } from "zod";
 
 /**
- * Contact form contract, shared by the client form and POST /api/kontakt.
- * Messages: functional Croatian, formal "vi". Final wording comes from the
- * copy deck (Brand Guardian check) and replaces these strings.
+ * Contact form contract for POST /api/kontakt.
+ * The visible messages live in /assets/form.js (frozen design, verbatim); the server
+ * reuses the same strings so a 400 never says something the design does not.
  */
+const MSG = {
+  empty: "Ovo polje je obvezno.",
+  email: "Unesite e-mail s @ i domenom.",
+  consent: "Potvrdite da ste pročitali Obavijest o privatnosti.",
+} as const;
 export const contactFieldsSchema = z.object({
-  ime: z.string().trim().min(1, "Upišite ime.").max(120, "Ime je predugo."),
-  email: z
-    .string()
-    .trim()
-    .min(1, "Upišite e-mail adresu.")
-    .max(254, "E-mail adresa je preduga.")
-    .pipe(z.email("Upišite ispravnu e-mail adresu.")),
-  poruka: z.string().trim().min(1, "Upišite poruku.").max(5000, "Poruka je preduga (najviše 5000 znakova)."),
-  privola: z.literal(true, "Potvrdite da ste pročitali obavijest o privatnosti."),
+  ime: z.string().trim().min(1, MSG.empty).max(120),
+  email: z.string().trim().min(1, MSG.empty).max(254).pipe(z.email(MSG.email)),
+  poruka: z.string().trim().min(1, MSG.empty).max(5000),
+  privola: z.literal(true, MSG.consent),
 });
 
 export type ContactFields = z.infer<typeof contactFieldsSchema>;

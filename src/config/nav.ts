@@ -1,19 +1,16 @@
 /**
  * The one nav config (brief §3a, AC-28).
- * Header and footer both read this list; adding one entry adds the link to the
- * footer group it names and, when `inHeader` is true, to the header and the
- * mobile menu on every page. No component edits needed.
+ * Header (bar + full-screen phone panel) and footer both read this list.
+ * Adding one entry adds the link everywhere it belongs; no component edits.
  *
- * This build links only to what resolves: landing anchors and /privatnost.
- * Later phases swap `/#usluge` etc. for subpage URLs (/usluge, /reference ...)
- * without touching the components. Do not add /usluge, /reference,
- * /o-studiju or /kontakt before those pages exist (AC-32).
+ * Order and labels follow the frozen design (owner-2 @ 2889dbf, SHARED.md):
+ * Usluge, Reference, Kako radimo, Kontakt in the header; Privatnost only in the footer.
  */
 
-export type FooterGroupId = "studio" | "usluge" | "pravno";
+export type FooterGroupId = "stranice" | "pravno";
 
-/** Landing anchor (`/#id`) or a site-internal path (`/privatnost`). */
-export type InternalHref = `/#${string}` | `/${string}`;
+/** A site-internal path (`/usluge`) or a path with an anchor (`/#kako`). */
+export type InternalHref = `/${string}`;
 
 export interface NavItem {
   readonly label: string;
@@ -23,27 +20,27 @@ export interface NavItem {
 }
 
 export const navItems = [
-  { label: "Usluge", href: "/#usluge", group: "usluge", inHeader: true },
-  { label: "Kako radimo", href: "/#kako-radimo", group: "usluge", inHeader: true },
-  { label: "Reference", href: "/#reference", group: "studio", inHeader: true },
-  { label: "Kontakt", href: "/#kontakt", group: "studio", inHeader: true },
+  { label: "Usluge", href: "/usluge", group: "stranice", inHeader: true },
+  { label: "Reference", href: "/reference", group: "stranice", inHeader: true },
+  { label: "Kako radimo", href: "/#kako", group: "stranice", inHeader: true },
+  { label: "Kontakt", href: "/kontakt", group: "stranice", inHeader: true },
   { label: "Privatnost", href: "/privatnost", group: "pravno", inHeader: false },
+  { label: "Podaci o pružatelju", href: "/privatnost#pruzatelj", group: "pravno", inHeader: false },
 ] as const satisfies readonly NavItem[];
 
+/** Footer columns, in order. `label` is the column's aria-label (no visible heading in the design). */
 export const footerGroups = [
-  { id: "studio", title: "Studio" },
-  { id: "usluge", title: "Usluge" },
-  { id: "pravno", title: "Pravno" },
-] as const satisfies readonly { id: FooterGroupId; title: string }[];
-
-/** The one conversion action (brief §3): every CTA says "Javite se" and goes to the form. */
-export const primaryCta = { label: "Javite se", href: "/#kontakt" } as const satisfies {
-  label: string;
-  href: InternalHref;
-};
+  { id: "stranice", label: "Stranice" },
+  { id: "pravno", label: "Pravno" },
+] as const satisfies readonly { id: FooterGroupId; label: string }[];
 
 export const headerItems: readonly NavItem[] = navItems.filter((item) => item.inHeader);
 
 export function itemsInGroup(group: FooterGroupId): readonly NavItem[] {
   return navItems.filter((item) => item.group === group);
+}
+
+/** The header link that marks the current page (aria-current), if any. Anchors never count. */
+export function isCurrent(item: NavItem, current: string | undefined): boolean {
+  return current !== undefined && !item.href.includes("#") && item.href === current;
 }

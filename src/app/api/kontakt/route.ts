@@ -16,18 +16,44 @@ function reply(body: ContactResponse, status: number) {
   return NextResponse.json(body, { status, headers: { "cache-control": "no-store" } });
 }
 
+/**
+ * The design's form.js posts FormData (`consent` = "on"); JSON stays supported for
+ * scripts and tests. Both land on the same object before validation.
+ */
+async function readBody(raw: string, contentType: string): Promise<unknown> {
+  if (contentType.includes("application/json")) return JSON.parse(raw);
+  if (contentType.includes("multipart/form-data") || contentType.includes("application/x-www-form-urlencoded")) {
+    const form = await new Response(raw, { headers: { "content-type": contentType } }).formData();
+    const text = (name: string) => {
+      const value = form.get(name);
+      return typeof value === "string" ? value : undefined;
+    };
+    const consent = text("consent") ?? text("privola");
+    const elapsed = text("elapsedMs");
+    return {
+      ime: text("ime"),
+      email: text("email"),
+      poruka: text("poruka"),
+      privola: consent === "on" || consent === "true",
+      [HONEYPOT_FIELD]: text(HONEYPOT_FIELD),
+      elapsedMs: elapsed === undefined || elapsed === "" ? undefined : Number(elapsed),
+    };
+  }
+  throw new Error("unsupported content type");
+}
+
 export async function POST(request: Request) {
   const raw = await request.text();
   if (raw.length > MAX_BODY_BYTES) return reply({ ok: false, error: "bad_request" }, 413);
 
-  let json: unknown;
+  let body: unknown;
   try {
-    json = JSON.parse(raw);
+    body = await readBody(raw, request.headers.get("content-type") ?? "");
   } catch {
     return reply({ ok: false, error: "bad_request" }, 400);
   }
 
-  const parsed = contactRequestSchema.safeParse(json);
+  const parsed = contactRequestSchema.safeParse(body);
   if (!parsed.success) {
     const { fieldErrors } = z.flattenError(parsed.error);
     return reply({ ok: false, error: "validation", fieldErrors }, 400);
@@ -35,7 +61,7 @@ export async function POST(request: Request) {
 
   const { [HONEYPOT_FIELD]: honeypot, elapsedMs, ...rest } = parsed.data;
 
-  // Spam trap: drop silently, the visitor sees the normal success message (brief §8).
+  // Spam trap: drop silently, the visitor sees the normal success message.
   if (honeypot.length > 0 || elapsedMs < MIN_FILL_MS) {
     return reply({ ok: true }, 200);
   }

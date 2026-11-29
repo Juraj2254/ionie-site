@@ -4,8 +4,9 @@
  *
  * Copies the repo to a temp dir, edits ONLY src/config/nav.ts there (adds entries),
  * builds and starts that copy, and checks in a real browser that the new entries
- * appear in the header, the phone menu and the footer on / and /privatnost, and
- * that 7 header entries fit at 1440 px (no overflow, no wrap) and in the 390 px menu.
+ * appear in the header bar, the full-screen phone panel and the footer on all five
+ * pages, and that 7 header entries fit the bar at 820/1024/1440 px (no overflow,
+ * no wrap) and the phone panel at 390/768 px.
  * The working tree is never modified, so nothing has to be reverted.
  *
  *   pnpm test:nav            (needs Chrome; CHROME_PATH defaults to /usr/bin/google-chrome)
@@ -23,13 +24,13 @@ const CHROME = process.env.CHROME_PATH ?? "/usr/bin/google-chrome";
 const PORT = Number(process.env.NAV_TEST_PORT ?? 3399);
 const BASE = `http://localhost:${PORT}`;
 
-/** Entries appended to the navItems array. Hrefs are existing landing anchors, so AC-32 stays intact. */
+/** Entries appended to the navItems array. Hrefs point at anchors that exist on the home page. */
 const SCENARIOS = {
-  "ac28-one-entry": [{ label: "Test unos", href: "/#problem", group: "studio", inHeader: true }],
+  "ac28-one-entry": [{ label: "Test unos", href: "/#problem", group: "stranice", inHeader: true }],
   "ac29-seven-entries": [
-    { label: "Što radimo", href: "/#sto-radimo", group: "usluge", inHeader: true },
-    { label: "O studiju", href: "/#o-studiju", group: "studio", inHeader: true },
-    { label: "Pitanja", href: "/#pitanja", group: "studio", inHeader: true },
+    { label: "Što radimo", href: "/#put", group: "stranice", inHeader: true },
+    { label: "Cijene", href: "/#usluge", group: "stranice", inHeader: true },
+    { label: "Pitanja", href: "/#kontakt", group: "stranice", inHeader: true },
   ],
 };
 
@@ -67,78 +68,75 @@ async function startServer(dir) {
   throw new Error("server did not start");
 }
 
+const ROUTES = ["/", "/usluge", "/reference", "/kontakt", "/privatnost"];
+
+/** Header bar metrics at one width: links shown, wrapping, overflow (design markup: .site-header / .site-nav). */
+const barMetrics = () => {
+  const header = document.querySelector(".site-header");
+  const links = [...header.querySelectorAll(".site-nav a")].filter((a) => a.getClientRects().length > 0);
+  const minH = Math.min(...links.map((a) => a.getBoundingClientRect().height));
+  return {
+    headerHeight: Math.round(header.getBoundingClientRect().height),
+    inlineNavShown: links.length > 0,
+    navLines: new Set(links.map((a) => Math.round(a.getBoundingClientRect().top))).size,
+    labelsWrapped: links.filter((a) => a.getClientRects().length > 1 || a.getBoundingClientRect().height > minH * 1.5).length,
+    headerOverflowPx: header.scrollWidth - header.clientWidth,
+    pageOverflowPx: document.documentElement.scrollWidth - window.innerWidth,
+  };
+};
+
 async function check(browser, scenario, expectedHeader, added) {
   const result = { scenario, expectedHeaderCount: expectedHeader.length, pages: {} };
-  for (const route of ["/", "/privatnost"]) {
+  const shot = (route) => (route === "/" ? "home" : route.slice(1));
+  for (const route of ROUTES) {
     const r = {};
     // desktop 1440
     const d = await browser.newPage({ viewport: { width: 1440, height: 900 } });
     await d.goto(BASE + route);
-    r.desktopHeader = await d.locator("header nav[aria-label='Glavna navigacija'] a").allInnerTexts();
-    r.footer = await d.locator("footer nav a").allInnerTexts();
-    r.desktopLayout = await d.evaluate(() => {
-      const header = document.querySelector("header");
-      const row = header.firstElementChild;
-      const lis = [...header.querySelectorAll("nav[aria-label='Glavna navigacija'] li")];
-      return {
-        headerHeight: Math.round(header.getBoundingClientRect().height),
-        rowOverflowPx: row.scrollWidth - row.clientWidth,
-        pageOverflowPx: document.documentElement.scrollWidth - window.innerWidth,
-        navLines: new Set(lis.map((li) => Math.round(li.getBoundingClientRect().top))).size,
-        labelsWrapped: lis.filter((li) => li.getBoundingClientRect().height > 48).length,
-      };
-    });
-    if (route === "/") await d.screenshot({ path: path.join(OUT, `${scenario}-1440.png`) });
+    r.desktopHeader = await d.locator(".site-header .site-nav a").allInnerTexts();
+    r.footer = await d.locator("footer .foot-col a").allInnerTexts();
+    r.desktopLayout = await d.evaluate(barMetrics);
+    await d.screenshot({ path: path.join(OUT, `${scenario}-${shot(route)}-1440.png`) });
     await d.close();
-    // in-between widths: 768 (phone menu) and 1024 (first width with the inline nav)
+    // in-between widths: 820 (narrowest inline nav, > 800px) and 1024
     r.tabletLayout = {};
-    for (const width of [768, 1024]) {
+    for (const width of [820, 1024]) {
       const t = await browser.newPage({ viewport: { width, height: 1024 } });
       await t.goto(BASE + route);
-      r.tabletLayout[width] = await t.evaluate(() => {
-        const header = document.querySelector("header");
-        const row = header.firstElementChild;
-        const lis = [...header.querySelectorAll("nav[aria-label='Glavna navigacija'] li")].filter((li) => li.getClientRects().length > 0);
-        return {
-          headerHeight: Math.round(header.getBoundingClientRect().height),
-          desktopNavShown: lis.length > 0,
-          labelsWrapped: lis.filter((li) => li.getBoundingClientRect().height > 48).length,
-          rowOverflowPx: row.scrollWidth - row.clientWidth,
-          pageOverflowPx: document.documentElement.scrollWidth - window.innerWidth,
-        };
-      });
+      r.tabletLayout[width] = await t.evaluate(barMetrics);
       if (route === "/") await t.screenshot({ path: path.join(OUT, `${scenario}-${width}.png`) });
       await t.close();
     }
-    // phone 390 menu
-    const ctx = await browser.newContext({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true });
-    const m = await ctx.newPage();
-    await m.goto(BASE + route);
-    await m.getByRole("button", { name: "Otvori izbornik" }).click();
-    await m.locator("[role=dialog]").waitFor();
-    await m.waitForTimeout(500);
-    r.phoneMenu = await m.locator("[role=dialog] nav li a").allInnerTexts();
-    r.phoneMenuAllVisible = await m.evaluate(() => {
-      const dlg = document.querySelector("[role=dialog]");
-      return [...dlg.querySelectorAll("nav li a")].every((a) => {
-        const b = a.getBoundingClientRect();
-        return b.width > 0 && b.height >= 44 && b.right <= window.innerWidth;
-      });
-    });
-    if (route === "/") await m.screenshot({ path: path.join(OUT, `${scenario}-390-menu.png`) });
-    await ctx.close();
+    // phone menus at 390 and 768 (full-screen .nav-panel driven by /assets/motion.js)
+    r.phoneMenu = {};
+    r.phoneMenuAllVisible = true;
+    for (const width of [390, 768]) {
+      const ctx = await browser.newContext({ viewport: { width, height: width === 390 ? 844 : 1024 }, isMobile: true, hasTouch: true });
+      const m = await ctx.newPage();
+      await m.goto(BASE + route, { waitUntil: "networkidle" });
+      await m.locator(".nav-toggle").click();
+      await m.locator("#nav-panel").waitFor({ state: "visible" });
+      await m.waitForTimeout(500);
+      r.phoneMenu[width] = await m.locator("#nav-panel a").allInnerTexts();
+      const visible = await m.evaluate(() =>
+        [...document.querySelectorAll("#nav-panel a")].every((a) => {
+          const b = a.getBoundingClientRect();
+          return b.width > 0 && b.height >= 44 && b.right <= window.innerWidth && b.bottom <= window.innerHeight;
+        }),
+      );
+      r.phoneMenuAllVisible = r.phoneMenuAllVisible && visible;
+      if (route === "/") await m.screenshot({ path: path.join(OUT, `${scenario}-${width}-menu.png`) });
+      await ctx.close();
+    }
 
-    const wantHeader = expectedHeader.map((i) => i.label);
+    const wantHeader = JSON.stringify(expectedHeader.map((i) => i.label));
+    const bar = [r.desktopLayout, ...Object.values(r.tabletLayout)];
     r.pass =
-      JSON.stringify(r.desktopHeader) === JSON.stringify(wantHeader) &&
-      JSON.stringify(r.phoneMenu) === JSON.stringify(wantHeader) &&
+      JSON.stringify(r.desktopHeader) === wantHeader &&
+      Object.values(r.phoneMenu).every((labels) => JSON.stringify(labels) === wantHeader) &&
       added.every((a) => r.footer.includes(a.label)) &&
       r.phoneMenuAllVisible &&
-      r.desktopLayout.rowOverflowPx <= 0 &&
-      r.desktopLayout.pageOverflowPx <= 0 &&
-      r.desktopLayout.navLines === 1 &&
-      r.desktopLayout.labelsWrapped === 0 &&
-      Object.values(r.tabletLayout).every((l) => l.rowOverflowPx <= 0 && l.pageOverflowPx <= 0 && l.labelsWrapped === 0);
+      bar.every((l) => l.inlineNavShown && l.navLines === 1 && l.labelsWrapped === 0 && l.headerOverflowPx <= 0 && l.pageOverflowPx <= 0);
     result.pages[route] = r;
   }
   result.pass = Object.values(result.pages).every((p) => p.pass);
@@ -205,7 +203,7 @@ for (const r of results) {
     console.log(`  ${route}  header=${JSON.stringify(p.desktopHeader)}`);
     console.log(`  ${route}  phone menu=${JSON.stringify(p.phoneMenu)} allVisible=${p.phoneMenuAllVisible}`);
     console.log(`  ${route}  footer=${JSON.stringify(p.footer)}`);
-    console.log(`  ${route}  1440=${JSON.stringify(p.desktopLayout)} 768/1024=${JSON.stringify(p.tabletLayout)}`);
+    console.log(`  ${route}  1440=${JSON.stringify(p.desktopLayout)} 820/1024=${JSON.stringify(p.tabletLayout)}`);
   }
 }
 console.log(`output: ${OUT}`);

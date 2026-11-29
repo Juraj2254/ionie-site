@@ -1,0 +1,145 @@
+/* /usluge/ page layout only. Tokens, tiles, type, header, footer, button, FAQ and motion come from /assets/site.css + /assets/motion.js (SHARED.md). */
+.u-display { font-size: clamp(3rem, 1.2rem + 7.4vw, 9.5rem); line-height: .88; margin: 0; text-wrap: balance; }
+.u-big { font: 700 clamp(3.5rem, 1.2rem + 7.4vw, 9.5rem)/.88 var(--font); font-stretch: var(--fst-display); letter-spacing: -0.05em; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.u-big-s { font-size: var(--fs-h1); }
+.u-od, .u-per { font-size: var(--fs-h3); font-weight: 600; letter-spacing: -0.01em; vertical-align: .9em; }
+.u-per { vertical-align: baseline; }
+.u-list { list-style: none; padding: 0; margin: 0; display: grid; gap: 10px; max-width: 36em; }
+.u-list li { position: relative; padding-left: 22px; }
+.u-list li::before { content: ""; position: absolute; left: 0; top: .6em; width: 10px; height: 10px; background: currentColor; }
+.tile .t-body, .tile .t-lead { max-width: 36em; }
+
+/* hero: page title on paper, the two prices as tiles beside it */
+.u-hero-main { grid-column: 1 / 9; grid-row: 1 / 3; padding: 8px 0 0; gap: 28px; justify-content: space-between; min-height: min(64svh, 600px); }
+.u-lead { max-width: 30ch; }
+.u-price { grid-column: 9 / 13; min-height: 230px; justify-content: space-between; text-decoration: none; padding: 24px; }
+.u-fig { font: 700 var(--fs-h1)/.9 var(--font); font-stretch: var(--fst-display); letter-spacing: -0.05em; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.u-price-name { display: flex; justify-content: space-between; width: 100%; gap: 12px; }
+
+/* packages */
+.u-tiers-h { grid-column: 1 / 13; margin: 0 0 16px; }
+.u-tier { grid-column: span 6; padding: 32px; gap: 22px; }
+.u-tier .u-out { padding-top: 8px; color: var(--c-steel); }
+.u-parts { margin: 8px 0 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; width: 100%; }
+.u-parts div { background: var(--c-ink-2); padding: 18px 20px; }
+.u-parts dt { font: var(--fw-heading) var(--fs-h3)/1.1 var(--font); font-stretch: var(--fst-heading); letter-spacing: var(--tr-heading); margin-bottom: 8px; }
+.u-parts dd { margin: 0; }
+.is-ink .u-list li::before { background: var(--c-signal); }
+
+/* work: real screenshots of two finished sites */
+.u-work-head { grid-column: 1 / 13; padding: 0 0 16px; gap: 12px; }
+.u-work-head a { color: inherit; font-weight: 600; text-decoration: underline; text-underline-offset: .18em; }
+.u-shot { grid-column: span 4; height: clamp(240px, 24vw, 360px); margin: 0; }
+.u-shot-p { grid-column: span 2; }
+.u-shot img { object-position: top center; }
+
+/* add-ons */
+.u-add-h { grid-column: 1 / 13; margin: 0 0 16px; }
+.u-care { grid-column: 1 / 8; padding: 32px; gap: 20px; }
+.u-shoot { grid-column: 8 / 13; padding: 32px; gap: 20px; }
+
+/* process */
+.u-steps-head { grid-column: 1 / 5; padding: 32px; justify-content: space-between; gap: 24px; min-height: 420px; }
+.u-step-list { grid-column: 5 / 13; list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+.u-step { justify-content: flex-end; gap: 10px; min-height: 206px; }
+.u-own + .board { padding-top: 120px; }
+
+/* faq */
+.u-faq-h { grid-column: 1 / 5; margin: 0; }
+.u-faq-list { grid-column: 5 / 13; display: grid; gap: 8px; }
+.faq-item { padding: 22px 24px; }
+.faq-item .faq-q span { font-size: 1.4em; line-height: 1; transition: transform var(--dur-base) var(--ease-out); }
+.faq-item.is-open .faq-q span { transform: rotate(45deg); }
+.faq-item .faq-q:focus-visible { outline-offset: -2px; }
+.faq-item .faq-a p { padding-top: 6px; }
+
+/* close */
+.cta-row { padding-top: 120px; }
+.cta-main { min-height: 420px; justify-content: space-between; }
+
+@media (max-width: 1100px) {
+  .u-hero-main { grid-column: 1 / 13; grid-row: auto; min-height: 0; padding-bottom: 24px; }
+  .u-price { grid-column: span 6; }
+  .u-shot-d { grid-column: span 8; } .u-shot-p { grid-column: span 4; }
+  .u-tier { grid-column: 1 / 13; }
+  .u-care, .u-shoot { grid-column: 1 / 13; }
+  .u-steps-head { grid-column: 1 / 13; min-height: 0; }
+  .u-step-list { grid-column: 1 / 13; }
+}
+@media (max-width: 800px) {
+  .u-shot-d { grid-column: 1 / 3; height: 220px; }
+  .u-shot-p { grid-column: span 1; height: 300px; }
+  .u-hero-main, .u-work-head, .u-tiers-h, .u-tier, .u-add-h, .u-care, .u-shoot, .u-steps-head, .u-step-list, .u-faq-h, .u-faq-list { grid-column: 1 / 3; }
+  .u-price { grid-column: span 1; min-height: 150px; padding: 18px 16px; }
+  .u-fig { font-size: clamp(2.1rem, 10vw, 3.25rem); }
+  .u-price-name { font-size: 18px; }
+  .u-tier, .u-care, .u-shoot, .u-steps-head { padding: 22px 20px; }
+  .u-parts { grid-template-columns: 1fr; }
+  .u-step-list { grid-template-columns: 1fr; }
+  .u-step { min-height: 0; }
+  .u-hero-main .btn { align-self: stretch; justify-content: space-between; }
+  .cta-row { padding-top: 96px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .faq-item .faq-q span { transition: none; }
+}
+.faq-item .faq-q { font: var(--fw-heading) var(--fs-h3)/1.15 var(--font); font-stretch: var(--fst-heading); letter-spacing: var(--tr-heading); align-items: center; }
+/* text on the paper ground lines up with the text inside the tiles */
+.u-hero-main { padding-left: 24px; padding-right: 24px; }
+.u-tiers-h, .u-add-h, .u-faq-h { padding-left: 24px; }
+.u-work-head { padding-left: 24px; padding-right: 24px; }
+.faq-item .faq-q span { font-size: 1em; }
+@media (max-width: 800px) {
+  .u-hero-main, .u-work-head { padding-left: 20px; padding-right: 20px; }
+  .u-tiers-h, .u-add-h, .u-faq-h { padding-left: 20px; }
+}
+
+/* hero price tiles (gassa price tile): the figure is sized by the tile, so each tile scales as one piece */
+.u-price { container-type: inline-size; }
+.u-price .u-fig { font-size: clamp(2.1rem, 24cqi, 7rem); }
+
+/* Cijeli put as the red-orange plan card (verso, Plan): ink sub-tiles carry the scope */
+.u-tier-hot .u-parts div { background: var(--c-ink); color: var(--c-paper); }
+.u-tier-hot .u-parts dd { color: var(--c-paper); }
+
+/* work frames with a caption bar over the picture (verso, Projects) */
+.u-cap { position: absolute; left: 0; right: 0; bottom: 0; display: flex; justify-content: space-between; gap: 12px; padding: 10px 14px; background: var(--c-ink); color: var(--c-paper); font: 600 16px/1.2 var(--font); }
+.u-shot-p .u-cap { flex-direction: column; gap: 2px; }
+
+/* process as stacked role rows (indaco, roles): name left, what happens right */
+.u-step-list { grid-template-columns: 1fr; }
+.u-step { min-height: 0; display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); align-items: baseline; gap: 24px; padding: 28px 28px; }
+.u-step .t-body { color: inherit; }
+
+/* faq as dark rows with a ringed plus (verso, Services) */
+.faq-item .faq-q span { display: inline-flex; align-items: center; justify-content: center; width: 40px; height: 40px; flex: none; border-radius: 50%; background: var(--c-ink-2); font-size: 24px; }
+.faq-item.is-open { background: var(--c-ink-2); }
+.faq-item.is-open .faq-q span { background: var(--c-signal); color: var(--c-ink); }
+
+@media (max-width: 800px) {
+  .u-step { grid-template-columns: 1fr; gap: 8px; padding: 22px 20px; }
+  .u-shot-p .u-cap { font-size: 14px; }
+}
+@media (max-width: 800px) {
+  .u-shot-d { order: 1; }
+  .u-shot-p { order: 2; height: 340px; }
+}
+
+/* ownership statement (verso, section 1 "Why": heading on the left columns, one supporting line on the right) */
+.u-own { padding-top: 8px; }
+.u-own-tile { grid-column: 1 / 13; display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 24px 48px; align-items: end; padding: 32px 24px; }
+.u-own-h { font-size: var(--fs-h1); line-height: .95; max-width: 14ch; text-wrap: balance; }
+.u-own-line { max-width: 30ch; }
+/* footer text on the same 44px edge as the text inside the tiles */
+.site-footer .mark-row, .site-footer .foot-col { padding-left: 24px; }
+@media (max-width: 800px) {
+  .u-own-tile { grid-column: 1 / 3; grid-template-columns: 1fr; padding: 24px 20px; }
+  .u-own-h { font-size: clamp(2rem, 9vw, 2.75rem); }
+  .site-footer .mark-row, .site-footer .foot-col { padding-left: 20px; }
+}
+/* header and skip link on the same 44px text edge as the tiles (desktop) */
+@media (min-width: 801px) {
+  .site-header { padding-left: 44px; padding-right: 44px; }
+  .skip { left: 44px; }
+}
+.board + .board.u-own { padding-top: 8px; }

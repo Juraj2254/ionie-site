@@ -1,44 +1,44 @@
 import type { Metadata, Viewport } from "next";
+import Script from "next/script";
 
-import { SiteFooter } from "@/components/layout/site-footer";
-import { SiteHeader } from "@/components/layout/site-header";
-import { monaSans } from "@/app/fonts";
+import { isProduction, SITE_ORIGIN } from "@/config/seo";
 import "./globals.css";
 
-/** Only the production deployment may be indexed; previews carry noindex (AC-18). */
-const isProduction = process.env.VERCEL_ENV === "production";
-
 export const metadata: Metadata = {
-  metadataBase: new URL("https://ionie.io"),
-  title: { default: "ionie", template: "%s · ionie" },
-  description: "[NEED: meta opis iz seo.md / copy.md]",
-  alternates: { canonical: "/" },
+  metadataBase: new URL(SITE_ORIGIN),
   robots: isProduction ? { index: true, follow: true } : { index: false, follow: false },
-  openGraph: { type: "website", locale: "hr_HR", siteName: "ionie", url: "https://ionie.io/" },
+  icons: {
+    icon: [
+      { url: "/logo/favicon.svg", type: "image/svg+xml" },
+      { url: "/logo/favicon.ico", sizes: "any" },
+    ],
+    apple: "/logo/apple-touch-icon.png",
+  },
 };
 
 export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
-  viewportFit: "cover",
   colorScheme: "light",
 };
 
+/**
+ * The reveal gate from the design: `html.js` is set before first paint, so
+ * [data-reveal] tiles stay visible when JavaScript is off. suppressHydrationWarning
+ * is for that one class only.
+ */
+const JS_GATE = 'document.documentElement.classList.add("js");';
+
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="hr" className={`${monaSans.variable} antialiased`}>
-      <body className="flex min-h-svh flex-col">
-        <a
-          href="#sadrzaj"
-          className="sr-only focus:not-sr-only focus:fixed focus:top-s2 focus:left-s2 focus:z-50 focus:bg-white focus:p-s3 focus:text-ink"
-        >
-          Preskoči na sadržaj
-        </a>
-        <SiteHeader />
-        <main id="sadrzaj" className="flex-1">
-          {children}
-        </main>
-        <SiteFooter />
+    <html lang="hr" suppressHydrationWarning>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: JS_GATE }} />
+        <link rel="preload" href="/fonts/MonaSans-Variable.woff2" as="font" type="font/woff2" crossOrigin="anonymous" />
+      </head>
+      <body>
+        {children}
+        <Script src="/assets/motion.js" strategy="afterInteractive" />
       </body>
     </html>
   );
