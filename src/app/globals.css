@@ -1,0 +1,143 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+@import "../styles/tokens.css";
+
+/*
+  Brand tokens first: every colour below is a var() from src/styles/tokens.css.
+  No hex values or font-family declarations live outside that file (brief AC-30).
+  Pairs follow the safe list in tokens.css / BRAND §5.3.
+*/
+
+@theme inline {
+  /* brand palette as Tailwind colours: bg-signal, text-ink, border-line ... */
+  --color-signal: var(--c-signal);
+  --color-signal-deep: var(--c-signal-deep);
+  --color-signal-tint: var(--c-signal-tint);
+  --color-ink: var(--c-ink);
+  --color-ink-2: var(--c-ink-2);
+  --color-paper: var(--c-paper);
+  --color-steel: var(--c-steel);
+  --color-ash: var(--c-ash);
+  --color-line: var(--c-line);
+  --color-white: var(--c-white);
+  --color-black: var(--c-black);
+
+  /* shadcn semantic colours */
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+
+  /* type */
+  --font-sans: var(--font);
+  --font-heading: var(--font);
+  --font-mono: var(--font-mono);
+  --text-display: var(--fs-display);
+  --text-h1: var(--fs-h1);
+  --text-h2: var(--fs-h2);
+  --text-h3: var(--fs-h3);
+  --text-body: var(--fs-body);
+  --text-small: var(--fs-small);
+  --text-label: var(--fs-label);
+
+  /* spacing scale from the brand (p-s4, gap-s6 ...) */
+  --spacing-s1: var(--s-1);
+  --spacing-s2: var(--s-2);
+  --spacing-s3: var(--s-3);
+  --spacing-s4: var(--s-4);
+  --spacing-s5: var(--s-5);
+  --spacing-s6: var(--s-6);
+  --spacing-s7: var(--s-7);
+  --spacing-s8: var(--s-8);
+  --spacing-s9: var(--s-9);
+  --spacing-s10: var(--s-10);
+  --spacing-gutter: var(--s-gutter);
+
+  /* radii */
+  --radius-sm: var(--r-s);
+  --radius-md: var(--r-s);
+  --radius-lg: var(--r-m);
+  --radius-xl: var(--r-m);
+  --radius-2xl: var(--r-m);
+  --radius-3xl: var(--r-m);
+  --radius-4xl: var(--r-m);
+  --radius-pill: var(--r-pill);
+
+  /* motion */
+  --ease-brand-out: var(--ease-out);
+  --ease-brand-in-out: var(--ease-in-out);
+}
+
+:root {
+  --background: var(--c-paper);
+  --foreground: var(--c-ink);
+  --card: var(--c-white);
+  --card-foreground: var(--c-ink);
+  --popover: var(--c-white);
+  --popover-foreground: var(--c-ink);
+  /* primary action = ink on signal (5.91:1) */
+  --primary: var(--c-signal);
+  --primary-foreground: var(--c-ink);
+  --secondary: var(--c-ink);
+  --secondary-foreground: var(--c-paper);
+  --muted: var(--c-line);
+  --muted-foreground: var(--c-steel);
+  --accent: var(--c-signal-tint);
+  --accent-foreground: var(--c-ink);
+  /* errors as text on paper/white: signal-deep (5.56:1 / 7.29:1) */
+  --destructive: var(--c-signal-deep);
+  --border: var(--c-line);
+  --input: var(--c-steel);
+  --ring: var(--c-signal-deep);
+  --radius: var(--r-m);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  html {
+    @apply font-sans;
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    @apply bg-background text-foreground;
+    font-weight: var(--fw-body);
+    font-size: var(--fs-body);
+    line-height: var(--lh-body);
+    letter-spacing: var(--tr-body);
+  }
+  /* long Croatian words never push the page sideways at 320 px (AC-13) */
+  h1,
+  h2,
+  h3,
+  p {
+    overflow-wrap: break-word;
+    hyphens: auto;
+  }
+  /* anchor targets clear the sticky header */
+  [id] {
+    scroll-margin-top: calc(var(--s-9) - var(--s-2));
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+  }
+}

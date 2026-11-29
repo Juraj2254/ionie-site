@@ -1,0 +1,89 @@
+/* Copied from /workspace/brand-team/ionie/05-book/tokens.css (2026-11-29 16:38). Single source of colour hex values and type tokens for the site.
+   Site deviations: @font-face removed (Mona Sans is self-hosted via next/font/local in src/app/fonts.ts); --font points at the next/font variable. */
+:root {
+  /* ionie tokens, Direction C 'Jedan i nula' (G3 14:29). Source: tools/tokens.py */
+  color-scheme: light;
+  --c-signal: #FF4F1F;  /* The 0. The circle in the symbol, a ground, or one marked phrase: one Signal owner per view (signal-deep and signal-tint do not count). */
+  --c-ink: #0D0D0D;  /* The 1. Text, the bar, dark ground. */
+  --c-paper: #E0E1DF;  /* Light ground (cool limestone); text on ink. */
+  --c-steel: #5A5D60;  /* Secondary text on paper or white. */
+  --c-ash: #9A9DA0;  /* Secondary text on ink. */
+  --c-signal-deep: #A3290A;  /* Signal as text or link on paper/white (5.56:1 / 7.29:1). */
+  --c-signal-tint: #E4DFDB;  /* Quiet highlight behind ink text (14.69:1); tape labels and torn notes on white, never on its own on Paper (1.01:1, it disappears). */
+  --c-ink-2: #1A1A1A;  /* Raised surface on ink (cards, inputs). */
+  --c-line: #DCDBD6;  /* Hairlines on paper; the chip ground for states like rezervirano; grey tape. */
+  --c-white: #FFFFFF;  /* Polaroid frames, cards and the nav bar on paper. */
+  --c-black: #000000;  /* Only behind the glass reveal. */
+  /* safe pairs: ink on paper 14.81; paper on ink 14.81; ink on signal 5.91; signal on ink 5.91; steel on paper 5.05; ash on ink 7.13; signal-deep on paper 5.56; ink on signal-tint 14.69; paper on ink-2 13.26; signal on ink-2 5.3; steel on white 6.63; signal-deep on white 7.29 */
+  /* never as text: signal on Paper (2.50) or white (3.29); paper on signal (2.50). Signal only as a flat fill with Ink type: no glow on ink or black, no small clay-like chip (P1, approvals.md 16:37) */
+  --font: var(--font-mona-sans), "Mona Sans", "Helvetica Neue", Arial, sans-serif;
+  --font-mono: ui-monospace, "SF Mono", Menlo, monospace;
+  --fs-display: clamp(3.5rem, 2rem + 9vw, 15rem);
+  --fs-h1: clamp(2.5rem, 1.6rem + 4vw, 5.5rem);
+  --fs-h2: clamp(1.75rem, 1.3rem + 2vw, 3rem);
+  --fs-h3: clamp(1.25rem, 1.1rem + .6vw, 1.625rem);
+  --fs-body: clamp(1rem, .96rem + .2vw, 1.125rem);
+  --fs-small: 0.875rem;
+  --fs-label: 0.8125rem;
+  --fw-display: 700;
+  --fst-display: 108%;
+  --tr-display: -0.045em;
+  --lh-display: 0.86;
+  --fw-display-hr: 700;
+  --fst-display-hr: 108%;
+  --tr-display-hr: -0.045em;
+  --lh-display-hr: 1.06;
+  --fw-heading: 640;
+  --fst-heading: 104%;
+  --tr-heading: -0.025em;
+  --lh-heading: 1.02;
+  --fw-body: 450;
+  --fst-body: 100%;
+  --tr-body: -0.005em;
+  --lh-body: 1.45;
+  --fw-tape: 600;
+  --fst-tape: 110%;
+  --tr-tape: 0.07em;
+  --lh-tape: 1;
+  --fw-label: 560;
+  --fst-label: 100%;
+  --tr-label: 0;
+  --lh-label: 1.3;
+  --s-1: 4px;
+  --s-2: 8px;
+  --s-3: 12px;
+  --s-4: 16px;
+  --s-5: 24px;
+  --s-6: 32px;
+  --s-7: 48px;
+  --s-8: 64px;
+  --s-9: 96px;
+  --s-10: 144px;
+  --s-gutter: clamp(16px, 2.2vw, 32px);
+  --r-none: 0;
+  --r-s: 4px;
+  --r-m: 10px;
+  --r-icon: 22%;
+  --r-pill: 999px;
+  --dur-fast: 140ms;
+  --dur-base: 240ms;
+  --dur-slow: 480ms;
+  --dur-object-loop: 14s;
+  --desk-paper-rule: rgba(13,13,13,.07);
+  --desk-margin-line: rgba(163,41,10,.25);
+  --desk-tape-tint: #E4DFDB;
+  --desk-tape-grey: #DCDBD6;
+  --desk-tape-polaroid: #E4DFDB;
+  --desk-select-frame: #A3290A;
+  --desk-shadow-paper: 0 1px 2px rgba(13,13,13,.1), 0 14px 22px -14px rgba(13,13,13,.32);
+  --ease-out: cubic-bezier(.2,.8,.2,1);
+  --ease-in-out: cubic-bezier(.65,0,.35,1);
+}
+.t-display { font: var(--fw-display) var(--fs-display)/var(--lh-display) var(--font); font-stretch: var(--fst-display); letter-spacing: var(--tr-display); text-transform: uppercase; }
+.t-h1 { font: var(--fw-heading) var(--fs-h1)/var(--lh-heading) var(--font); font-stretch: var(--fst-heading); letter-spacing: var(--tr-heading); }
+.t-h2 { font: var(--fw-heading) var(--fs-h2)/var(--lh-heading) var(--font); font-stretch: var(--fst-heading); letter-spacing: var(--tr-heading); }
+.t-body { font: var(--fw-body) var(--fs-body)/var(--lh-body) var(--font); letter-spacing: var(--tr-body); }
+.t-label { font: var(--fw-label) var(--fs-label)/var(--lh-label) var(--font); }
+.t-tape { font: var(--fw-tape) max(12px, var(--fs-label))/var(--lh-tape) var(--font); font-stretch: var(--fst-tape); letter-spacing: var(--tr-tape); text-transform: uppercase; }
+/* reduced motion: the component must also stop its loop and show the rest pose (bar left, circle right) */
+@media (prefers-reduced-motion: reduce) { :root { --dur-fast: 0ms; --dur-base: 0ms; --dur-slow: 0ms; --dur-object-loop: 0s; } }
