@@ -164,10 +164,16 @@
   font-size: clamp(1.5rem, 1.2rem + 1vw, 2.25rem);
 }
 #usluge .addon { grid-column: span 6; min-height: 280px; gap: 12px; }
+/* One offer line for the whole package section (not repeated on each tile). */
+#usluge .usluge-offer {
+  grid-column: 1 / 13;
+  padding: 16px 0 8px;
+}
 @media (max-width: 800px) {
   #usluge .usluge-head,
   #usluge .pkg,
-  #usluge .addon { grid-column: 1 / 3; min-height: 0; }
+  #usluge .addon,
+  #usluge .usluge-offer { grid-column: 1 / 3; min-height: 0; }
 }
 
 /* Video — Refract: a still/moving picture as the section, type crossing it */

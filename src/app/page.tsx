@@ -110,12 +110,6 @@ export default function HomePage() {
               <li>Kratka kontrolna lista pred objavu: DNS, provjera obrasca, provjera na telefonu.</li>{" "}
             </ul>{" "}
             <p className="price">Oko 3 tjedna od potpunih materijala.</p>{" "}
-            <p className="t-body offer">
-              Cijenu dobivate u ponudi nakon kratkog razgovora.{" "}
-              <a href="/kontakt">
-                Javite se<span aria-hidden="true">→</span>
-              </a>
-            </p>{" "}
           </article>{" "}
           <article className="tile pkg is-ink2" data-reveal="2">
             {" "}
@@ -139,12 +133,6 @@ export default function HomePage() {
               </li>{" "}
             </ul>{" "}
             <p className="price">6 tjedana od potpunih materijala.</p>{" "}
-            <p className="t-body offer">
-              Cijenu dobivate u ponudi nakon kratkog razgovora.{" "}
-              <a href="/kontakt">
-                Javite se<span aria-hidden="true">→</span>
-              </a>
-            </p>{" "}
           </article>{" "}
         </div>{" "}
         <article className="tile addon is-tint" data-reveal="3">
@@ -165,12 +153,6 @@ export default function HomePage() {
             </li>{" "}
             <li>Otkaz s obje strane uz 30 dana najave.</li>{" "}
           </ul>{" "}
-          <p className="t-body offer offer-end">
-            Cijenu dobivate u ponudi nakon kratkog razgovora.{" "}
-            <a href="/kontakt">
-              Javite se<span aria-hidden="true">→</span>
-            </a>
-          </p>{" "}
         </article>{" "}
         <article className="tile addon is-line" data-reveal="4">
           {" "}
@@ -185,13 +167,13 @@ export default function HomePage() {
             <li>Nije cjelovito fotografsko ili filmsko snimanje, i nije dio usluge koja pokriva samo stranicu.</li>{" "}
             <li>Ako nema dolaska, cijeli put i dalje radimo od materijala koji pošaljete.</li>{" "}
           </ul>{" "}
-          <p className="t-body offer offer-end">
-            Cijenu dobivate u ponudi nakon kratkog razgovora.{" "}
-            <a href="/kontakt">
-              Javite se<span aria-hidden="true">→</span>
-            </a>
-          </p>{" "}
         </article>{" "}
+        <p className="t-body offer usluge-offer">
+          Cijenu dobivate u ponudi nakon kratkog razgovora.{" "}
+          <a href="/kontakt">
+            Javite se<span aria-hidden="true">→</span>
+          </a>
+        </p>{" "}
       </section>{" "}
       <section className="cta-row" aria-label="Javite se">
         {" "}
