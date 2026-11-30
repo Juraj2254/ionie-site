@@ -68,7 +68,7 @@ export function isCurrent(item: NavItem, current: string | undefined): boolean {
 }
 
 export function languageHref(current: string | undefined, locale: Locale): InternalHref {
-  if (locale === "hr") return `/en${current && current !== "/" ? current : "/"}` as InternalHref;
+  if (locale === "hr") return `/en${current && current !== "/" ? current : ""}` as InternalHref;
   if (!current || current === "/en") return "/";
   return (current.startsWith("/en/") ? current.slice(3) : "/") as InternalHref;
 }

@@ -37,7 +37,7 @@ These strings occur on every route, including the article template.
 | `shared.footer.logo.alt` | ionie | ionie |
 | `shared.html.lang` | hr | en |
 
-## Home `/` to `/en/`
+## Home `/` to `/en`
 
 ### Visible body, controls, ARIA, alts, and JavaScript data
 
@@ -104,7 +104,7 @@ These strings occur on every route, including the article template.
 | `home.form.message` | Poruka | Message |
 | `home.form.honeypot` | Web | Web |
 | `home.form.legal` | Podatke iz obrasca (ime, e-mail i poruku) koristimo samo da odgovorimo na vaš upit, na temelju poduzimanja koraka na vaš zahtjev prije mogućeg ugovora. Newsletter ne šaljemo i pretplatu ovim obrascem ne sklapamo. | We use your name, email and message only to respond to your enquiry and take steps at your request before a possible contract. We do not send newsletters or create subscriptions through this form. |
-| `home.form.consent.prefix` | Pročitao/la sam | I have read the |
+| `home.form.consent.prefix` | Pročitao/la sam | Confirm you've read the |
 | `home.form.consent.link` | Obavijest o privatnosti | Privacy notice |
 | `home.form.consent.end` | . | . |
 | `home.form.submit` | Javite se | Get in touch |
@@ -207,7 +207,7 @@ The official client title stays exactly as registered. It appears nowhere in the
 | `contact.form.message` | Poruka | Message |
 | `contact.form.honeypot` | Web | Web |
 | `contact.form.legal` | Podatke iz obrasca (ime, e-mail i poruku) koristimo samo da odgovorimo na vaš upit, na temelju poduzimanja koraka na vaš zahtjev prije mogućeg ugovora. Newsletter ne šaljemo i pretplatu ovim obrascem ne sklapamo. | We use your name, email and message only to respond to your enquiry and take steps at your request before a possible contract. We do not send newsletters or create subscriptions through this form. |
-| `contact.form.consent.prefix` | Pročitao/la sam | I have read the |
+| `contact.form.consent.prefix` | Pročitao/la sam | Confirm you've read the |
 | `contact.form.consent.link` | Obavijest o privatnosti | Privacy notice |
 | `contact.form.consent.end` | . | . |
 | `contact.form.submit` | Javite se | Get in touch |
@@ -352,7 +352,7 @@ This is a faithful plain-English legal notice. It is not marketing copy. GDPR ar
 | `privacy.figure.fields.message` | Poruka | Message |
 | `privacy.figure.fields.message-placeholder` | Što trebate | What you need |
 | `privacy.figure.consent.caption` | Kućica ispod obrasca je neoznačena. Potvrđuje čitanje, nije privola. | The checkbox below the form is unticked. It confirms that you have read the notice, not that you consent. |
-| `privacy.figure.consent.label` | Pročitao/la sam Obavijest o privatnosti. | I have read the Privacy notice. |
+| `privacy.figure.consent.label` | Pročitao/la sam Obavijest o privatnosti. | Confirm you've read the Privacy notice. |
 | `privacy.figure.consent.button` | Javite se → | Get in touch → |
 | `privacy.figure.flow.caption` | Put upita od slanja do odgovora. | The enquiry's journey from submission to response. |
 | `privacy.figure.flow.form` | Obrazac na ionie.io | Form on ionie.io |
@@ -400,7 +400,7 @@ For every public route, the document title is absolute. The canonical URL and `a
 
 | Route | HR title | Exact EN title | HR description | Exact EN description | Exact EN URL |
 | --- | --- | --- | --- | --- | --- |
-| `/en/` | ionie: prodajni prostor, online | ionie: the sales floor, online | Radimo cijeli put do upita: stranicu, video, mreže i oglase. Napišite što trebate, odgovaramo e-mailom. | ionie is a web design studio for websites, video, social media, and ads. Tell us what you need and we will reply by email. | https://ionie.io/en/ |
+| `/en` | ionie: prodajni prostor, online | ionie: the sales floor, online | Radimo cijeli put do upita: stranicu, video, mreže i oglase. Napišite što trebate, odgovaramo e-mailom. | ionie is a web design studio for websites, video, social media, and ads. Tell us what you need and we will reply by email. | https://ionie.io/en |
 | `/en/usluge` | Paketi Web i Cijeli put \| ionie | Web and Full package \| ionie | Brže do novih klijenata. Web je gotov u 7 dana, a Cijeli put dodaje video, mreže i oglase. Cijenu dobivate u ponudi. | Get new clients faster. Web is delivered in 7 days, and Full package adds video, social media, and ads. You receive the price in a quote. | https://ionie.io/en/usluge |
 | `/en/reference` | Reference \| ionie | Work \| ionie | Novi klijenti, brže. Pogledajte radove na koje smo ponosni: pd-aktivnatura.hr i odvis.hr. | New clients, faster. See projects we are proud of: pd-aktivnatura.hr and odvis.hr. | https://ionie.io/en/reference |
 | `/en/kontakt` | Kontakt \| ionie | Contact \| ionie | Prvi korak do novih klijenata je jedna poruka. Napišite što trebate ili dogovorite poziv. | The first step towards new clients is one message. Tell us what you need or book a call. | https://ionie.io/en/kontakt |
@@ -446,10 +446,10 @@ Keep `Organization`, `WebSite`, and `ImageObject`, their existing IDs, logo dime
 | Key | HR source | Exact EN value |
 | --- | --- | --- |
 | `home.jsonld.organization.name` | ionie | ionie |
-| `home.jsonld.organization.url` | https://ionie.io/ | https://ionie.io/en/ |
+| `home.jsonld.organization.url` | https://ionie.io/ | https://ionie.io/en |
 | `home.jsonld.organization.description` | Radimo cijeli put do upita: stranicu, video, mreže i oglase. | ionie is a web design studio. We take care of the website, video, social media, and ads that lead to enquiries. |
 | `home.jsonld.logo.caption` | ionie | ionie |
-| `home.jsonld.website.url` | https://ionie.io/ | https://ionie.io/en/ |
+| `home.jsonld.website.url` | https://ionie.io/ | https://ionie.io/en |
 | `home.jsonld.website.name` | ionie | ionie |
 | `home.jsonld.website.inLanguage` | hr | en |
 
@@ -459,7 +459,7 @@ Counts use whitespace-separated words in the release copy above. Body counts inc
 
 | HR route | EN route | EN body words | Body budget | EN form legal words | Legal budget | Result |
 | --- | --- | ---: | ---: | ---: | ---: | --- |
-| `/` | `/en/` | 173 | 220 | 40 | 40 | Pass: 47 body words under, legal at cap |
+| `/` | `/en` | 173 | 220 | 40 | 40 | Pass: 47 body words under, legal at cap |
 | `/usluge` | `/en/usluge` | 211 | 240 | None | None | Pass: 29 under |
 | `/reference` | `/en/reference` | 27 | 80 | None | None | Pass: 53 under |
 | `/kontakt` | `/en/kontakt` | 63 | 70 | 40 | 40 | Pass: 7 body words under, legal at cap |
@@ -473,7 +473,7 @@ These are research candidates, not claims of search demand. Each requires keywor
 
 | EN page | Candidate | Research required |
 | --- | --- | --- |
-| `/en/` | web design studio | [NEED: Ahrefs volume and KD] |
+| `/en` | web design studio | [NEED: Ahrefs volume and KD] |
 | `/en/usluge` | web design services | [NEED: Ahrefs volume and KD] |
 | `/en/reference` | web design portfolio | [NEED: Ahrefs volume and KD] |
 | `/en/kontakt` | web design enquiry | [NEED: Ahrefs volume and KD] |
@@ -499,3 +499,4 @@ Privacy has no target keyword because the page is a legal notice, not a search a
 - [NEED: Official data controller and service provider details before launch. The source currently defers publishing them, and this deck does not invent them.]
 - [NEED: Legal review of the English privacy notice, including the current Vercel participant status, Brevo processing locations and transfer safeguards, GDPR wording, AZOP wording, and the preferred English title of the Croatian Accounting Act.]
 - [NEED: Juraj's confirmation of the translation decisions listed above before the copy is final.]
+- [NEED: Brevo configuration in the deployment environment to verify enquiry delivery.]

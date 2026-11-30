@@ -123,7 +123,7 @@ export const homeJsonLdEn = {
       "@type": "Organization",
       "@id": `${SITE_ORIGIN}/#organization`,
       name: "ionie",
-      url: `${SITE_ORIGIN}/en/`,
+      url: `${SITE_ORIGIN}/en`,
       description:
         "ionie is a web design studio. We take care of the website, video, social media, and ads that lead to enquiries.",
       logo: {
@@ -140,7 +140,7 @@ export const homeJsonLdEn = {
     {
       "@type": "WebSite",
       "@id": `${SITE_ORIGIN}/#website`,
-      url: `${SITE_ORIGIN}/en/`,
+      url: `${SITE_ORIGIN}/en`,
       name: "ionie",
       inLanguage: "en",
       publisher: { "@id": `${SITE_ORIGIN}/#organization` },
@@ -148,8 +148,9 @@ export const homeJsonLdEn = {
   ],
 } as const;
 
-function pageUrl(path: PagePath, locale: Locale): string {
-  return `${SITE_ORIGIN}${locale === "en" ? `/en${path}` : path}`;
+export function pageUrl(path: PagePath, locale: Locale): string {
+  const localizedPath = locale === "en" ? `/en${path === "/" ? "" : path}` : path;
+  return `${SITE_ORIGIN}${localizedPath}`;
 }
 
 export function pageMetadata(path: PagePath, locale: Locale = "hr"): Metadata {

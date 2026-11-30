@@ -306,7 +306,7 @@ export default function PrivatnostPage() {
                   ></path>
                 </svg>
               </span>
-              <span>I have read the Privacy notice.</span>
+              <span>Confirm you&apos;ve read the Privacy notice.</span>
             </span>{" "}
             <span className="p-ui-btn">Get in touch →</span>{" "}
           </div>{" "}

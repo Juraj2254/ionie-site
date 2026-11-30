@@ -15,7 +15,7 @@
   .site-header { padding: 12px 20px; gap: 8px; }
   .site-header .head-right { gap: 8px; }
 }
-@media (max-width: 480px) {
+@media (max-width: 370px) {
   .site-header .site-logo img, .site-header .site-logo svg { width: 96px; height: auto; }
   .site-header .site-cta { padding: 0 12px; font-size: 15px; }
   .site-header .language-switch { min-width: 36px; }
