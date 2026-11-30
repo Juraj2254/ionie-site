@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import Script from "next/script";
+import { DesignScripts } from "@/components/design-scripts";
 
 import { isProduction, SITE_ORIGIN } from "@/config/seo";
 import "./globals.css";
@@ -22,23 +22,18 @@ export const viewport: Viewport = {
   colorScheme: "light",
 };
 
-/**
- * The reveal gate from the design: `html.js` is set before first paint, so
- * [data-reveal] tiles stay visible when JavaScript is off. suppressHydrationWarning
- * is for that one class only.
- */
 const JS_GATE = 'document.documentElement.classList.add("js");';
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html lang="hr" suppressHydrationWarning>
       <head>
-        <script dangerouslySetInnerHTML={{ __html: JS_GATE }} />
+        <script dangerouslySetInnerHTML={{ __html: JS_GATE }}></script>
         <link rel="preload" href="/fonts/MonaSans-Variable.woff2" as="font" type="font/woff2" crossOrigin="anonymous" />
       </head>
       <body>
         {children}
-        <Script src="/assets/motion.js" strategy="afterInteractive" />
+        <DesignScripts src={["/assets/motion.js", "/assets/v2.js"]} />
       </body>
     </html>
   );
