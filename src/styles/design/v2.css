@@ -5,9 +5,20 @@
 .site-header { position: sticky; top: 0; z-index: 30; }
 .site-header .site-cta { min-height: 44px; font-size: 17px; padding: 0 16px; }
 .site-header .head-right { display: flex; align-items: center; gap: 28px; }
+.site-header .language-switch {
+  display: inline-flex; align-items: center; justify-content: center;
+  min-width: 44px; min-height: 44px;
+  color: inherit; font: 600 14px/1 var(--font); text-decoration: none;
+}
+.site-header .language-switch:hover { text-decoration: underline; text-underline-offset: 0.25em; }
 @media (max-width: 800px) {
-  .site-header { padding: 12px 20px; }
+  .site-header { padding: 12px 20px; gap: 8px; }
   .site-header .head-right { gap: 8px; }
+}
+@media (max-width: 480px) {
+  .site-header .site-logo img, .site-header .site-logo svg { width: 96px; height: auto; }
+  .site-header .site-cta { padding: 0 12px; font-size: 15px; }
+  .site-header .language-switch { min-width: 36px; }
 }
 .nav-panel .btn { margin-top: 24px; align-self: flex-start; }
 

@@ -1,7 +1,7 @@
 import type { Metadata, Viewport } from "next";
 
 import { isProduction, SITE_ORIGIN } from "@/config/seo";
-import "./globals.css";
+import "../globals.css";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_ORIGIN),
