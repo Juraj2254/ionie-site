@@ -1,12 +1,18 @@
 import type { MetadataRoute } from "next";
 
 import { pages, SITE_ORIGIN } from "@/config/seo";
+import { getPublishedPosts } from "@/lib/blog";
 
-/**
- * Production sitemap: the routes in seo.ts (including /blog), no lastmod until go-live
- * (seo-content.md). seo-content.md listed only / and /privatnost because it predates
- * the /usluge, /reference and /kontakt pages; those now exist and are linked from the nav.
- */
-export default function sitemap(): MetadataRoute.Sitemap {
-  return Object.keys(pages).map((path) => ({ url: `${SITE_ORIGIN}${path === "/" ? "/" : path}` }));
+/** Static pages plus published posts. Drafts and /blog/predlozak stay out. */
+export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
+  const posts = await getPublishedPosts();
+  const staticPages = Object.keys(pages).map((path) => ({
+    url: `${SITE_ORIGIN}${path === "/" ? "/" : path}`,
+  }));
+  const postPages = posts.map((post) => ({
+    url: `${SITE_ORIGIN}/blog/${post.slug}`,
+    lastModified: post.date,
+  }));
+
+  return [...staticPages, ...postPages];
 }

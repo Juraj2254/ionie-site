@@ -1,6 +1,6 @@
 /**
  * One nav config drives header, phone menu and footer.
- * Header: Usluge, Reference, Kontakt (C2). Privatnost only in the footer.
+ * Header: Usluge, Reference, Blog, Kontakt. Privatnost only in the footer.
  */
 
 export type FooterGroupId = "stranice" | "pravno";
@@ -18,6 +18,7 @@ export interface NavItem {
 export const navItems = [
   { label: "Usluge", href: "/usluge", group: "stranice", inHeader: true },
   { label: "Reference", href: "/reference", group: "stranice", inHeader: true },
+  { label: "Blog", href: "/blog", group: "stranice", inHeader: true },
   { label: "Kontakt", href: "/kontakt", group: "stranice", inHeader: true },
   { label: "Privatnost", href: "/privatnost", group: "pravno", inHeader: false },
   { label: "Podaci o pružatelju", href: "/privatnost#pruzatelj", group: "pravno", inHeader: false },

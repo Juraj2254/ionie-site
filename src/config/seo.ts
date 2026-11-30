@@ -36,7 +36,7 @@ export const pages = {
   },
   "/blog": {
     title: "Blog | ionie",
-    description: "Objave ionie. Trenutačno nema objava.",
+    description: "Blog ionie o web stranicama, upitima i putu do novih klijenata.",
   },
 } as const satisfies Record<string, { title: string; description: string }>;
 

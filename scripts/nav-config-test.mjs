@@ -4,7 +4,7 @@
  *
  * Copies the repo to a temp dir, edits ONLY src/config/nav.ts there (adds entries),
  * builds and starts that copy, and checks in a real browser that the new entries
- * appear in the header bar, the full-screen phone panel and the footer on all five
+ * appear in the header bar, the full-screen phone panel and the footer on all six
  * pages, and that 7 header entries fit the bar at 820/1024/1440 px (no overflow,
  * no wrap) and the phone panel at 390/768 px.
  * The working tree is never modified, so nothing has to be reverted.
@@ -68,7 +68,7 @@ async function startServer(dir) {
   throw new Error("server did not start");
 }
 
-const ROUTES = ["/", "/usluge", "/reference", "/kontakt", "/privatnost"];
+const ROUTES = ["/", "/usluge", "/reference", "/kontakt", "/privatnost", "/blog"];
 
 /** Header bar metrics at one width: links shown, wrapping, overflow (design markup: .site-header / .site-nav). */
 const barMetrics = () => {
@@ -114,6 +114,8 @@ async function check(browser, scenario, expectedHeader, added) {
       const ctx = await browser.newContext({ viewport: { width, height: width === 390 ? 844 : 1024 }, isMobile: true, hasTouch: true });
       const m = await ctx.newPage();
       await m.goto(BASE + route, { waitUntil: "networkidle" });
+      await m.locator('script[data-design-src="/assets/motion.js"]').waitFor({ state: "attached" });
+      await m.waitForTimeout(500);
       await m.locator(".nav-toggle").click();
       await m.locator("#nav-panel").waitFor({ state: "visible" });
       await m.waitForTimeout(500);
