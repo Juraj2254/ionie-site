@@ -1,3 +1,4 @@
+import { DesignScripts } from "@/components/design-scripts";
 import type { Metadata } from "next";
 
 import { SiteFooter } from "@/components/site-footer";
@@ -40,6 +41,7 @@ export default function BlogPostTemplatePage() {
         </section>
       </main>
       <SiteFooter></SiteFooter>
+      <DesignScripts src={["/assets/motion.js", "/assets/v2.js"]} />
     </>
   );
 }

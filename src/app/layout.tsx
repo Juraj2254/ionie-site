@@ -1,5 +1,4 @@
 import type { Metadata, Viewport } from "next";
-import { DesignScripts } from "@/components/design-scripts";
 
 import { isProduction, SITE_ORIGIN } from "@/config/seo";
 import "./globals.css";
@@ -33,7 +32,6 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       </head>
       <body>
         {children}
-        <DesignScripts src={["/assets/motion.js", "/assets/v2.js"]} />
       </body>
     </html>
   );
