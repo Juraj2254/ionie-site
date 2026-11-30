@@ -16,13 +16,15 @@
   color: var(--c-ash);
 }
 
-.blog-list {
+.board.blog-list,
+.board.blog-body {
   padding-top: 8px;
 }
 
 .blog-card {
   gap: 20px;
   min-height: 260px;
+  overflow-wrap: anywhere;
 }
 
 .blog-card h2 a {
@@ -41,7 +43,6 @@
 }
 
 .blog-body {
-  padding-top: 8px;
   align-items: start;
 }
 
@@ -52,11 +53,11 @@
   overflow-wrap: anywhere;
 }
 
-.blog-article > * {
+.tile.blog-article > * {
   max-width: 68ch;
 }
 
-.blog-article > * + * {
+.tile.blog-article > * + * {
   margin-top: 24px;
 }
 
@@ -72,8 +73,7 @@
   letter-spacing: var(--tr-heading);
 }
 
-.blog-article h2 + *,
-.blog-article h3 + * {
+.tile.blog-article :is(h2, h3) + * {
   margin-top: 16px;
 }
 
@@ -107,6 +107,11 @@
   overflow-x: auto;
   background: var(--c-ink);
   color: var(--c-paper);
+}
+
+.blog-article table {
+  display: block;
+  overflow-x: auto;
 }
 
 .blog-links {

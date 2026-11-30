@@ -24,10 +24,9 @@ export const metadata: Metadata = {
 export default function BlogPostTemplatePage() {
   return (
     <>
-      <SiteHeader current="/blog" ctaHref="/kontakt" />
+      <SiteHeader current="/blog" ctaHref="/kontakt#upit" />
       <BlogArticle
         title="[PLACEHOLDER] Naslov"
-        date="1970-01-01"
         dateLabel="[PLACEHOLDER] Datum"
         summary="[PLACEHOLDER] Sažetak članka."
         bodyHtml="<p>[PLACEHOLDER] Tekst članka.</p>"

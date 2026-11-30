@@ -14,7 +14,7 @@ export const ensureStatic = "navigation";
 export async function generateStaticParams() {
   const posts = await getAllPosts();
 
-  // Cache Components requires one param even while there are no published posts.
+  // Cache Components requires one param even when the content directory is empty.
   return posts.length > 0 ? posts.map((post) => ({ slug: post.slug })) : [{ slug: "__placeholder__" }];
 }
 
@@ -48,7 +48,6 @@ export async function generateMetadata({ params }: PageProps<"/blog/[slug]">): P
       title: post.title,
       description: post.summary,
       publishedTime: post.date,
-      authors: ["ionie"],
       images: [image],
     },
     twitter: {
@@ -82,7 +81,7 @@ export default async function BlogPostPage({ params }: PageProps<"/blog/[slug]">
 
   return (
     <>
-      <SiteHeader current="/blog" ctaHref="/kontakt" />
+      <SiteHeader current="/blog" ctaHref="/kontakt#upit" />
       <BlogArticle
         title={post.title}
         date={post.date}

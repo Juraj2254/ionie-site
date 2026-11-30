@@ -12,7 +12,7 @@ export default async function BlogPage() {
 
   return (
     <>
-      <SiteHeader current="/blog" ctaHref="/kontakt" />
+      <SiteHeader current="/blog" ctaHref="/kontakt#upit" />
       <main id="sadrzaj" className="blog-page">
         <section className="board" aria-labelledby="h1">
           <div className="lead-tile" data-reveal="0">

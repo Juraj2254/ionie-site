@@ -14,7 +14,7 @@ const frontmatterSchema = z.object({
   title: z.string().trim().min(1),
   date: z.iso.date(),
   summary: z.string().trim().min(1),
-  og: z.string().startsWith("/").optional(),
+  og: z.string().regex(/^\/og\/[a-z0-9_-]+\.(?:jpe?g|png|webp)$/i).optional(),
   draft: z.boolean().default(false),
   noindex: z.boolean().default(false),
 });
@@ -32,13 +32,16 @@ export type BlogPost = {
 
 function readPost(fileName: string): BlogPost {
   const slug = fileName.replace(/\.md$/, "");
-  if (!SLUG_PATTERN.test(slug)) {
+  if (!SLUG_PATTERN.test(slug) || slug === "predlozak") {
     throw new Error(`Neispravan blog slug: ${slug}`);
   }
 
   const source = readFileSync(path.join(BLOG_DIRECTORY, fileName), "utf8");
   const { data, content } = matter(source);
   const metadata = frontmatterSchema.parse(data);
+  if (!content.trim()) {
+    throw new Error(`Nedostaje tekst blog objave: ${fileName}`);
+  }
 
   return {
     slug,

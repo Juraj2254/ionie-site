@@ -9,7 +9,7 @@ export function BlogArticle({
   notice,
 }: {
   title: string;
-  date: string;
+  date?: string;
   dateLabel?: string;
   summary: string;
   bodyHtml: string;
@@ -25,7 +25,7 @@ export function BlogArticle({
           </div>
           <div className="blog-summary">
             <p className="t-small blog-date">
-              <time dateTime={date}>{dateLabel ?? formatBlogDate(date)}</time>
+              {date ? <time dateTime={date}>{formatBlogDate(date)}</time> : dateLabel}
             </p>
             <p className="t-lead">{summary}</p>
           </div>
@@ -37,7 +37,7 @@ export function BlogArticle({
           <a className="t-h3 blog-services" href="/usluge">
             Usluge
           </a>
-          <a className="btn" href="/kontakt">
+          <a className="btn" href="/kontakt#upit">
             Javite se<span aria-hidden="true">→</span>
           </a>
         </nav>
