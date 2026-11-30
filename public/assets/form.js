@@ -65,9 +65,14 @@
       fetch(form.getAttribute("action") || "/api/kontakt", { method: "POST", body, headers: { Accept: "application/json" } })
         .then((r) => {
           if (!r.ok) throw new Error("send");
-          if (status) status.textContent = MSG.success;
-          form.reset();
-          setState("success");
+          const msg = document.createElement("p");
+          msg.className = "form-success t-lead";
+          msg.tabIndex = -1;
+          msg.setAttribute("role", "status");
+          msg.setAttribute("aria-live", "polite");
+          msg.textContent = MSG.success;
+          form.replaceWith(msg);
+          msg.focus();
         })
         .catch(() => {
           if (status) status.textContent = MSG.send;

@@ -34,6 +34,10 @@ export const pages = {
     description:
       "Kako obrađujemo ime, e-mail i poruku iz obrasca na ionie.io: svrha, pravna osnova, primatelji, rok čuvanja i vaša prava.",
   },
+  "/blog": {
+    title: "Blog | ionie",
+    description: "Objave ionie. Trenutačno nema objava.",
+  },
 } as const satisfies Record<string, { title: string; description: string }>;
 
 export type PagePath = keyof typeof pages;

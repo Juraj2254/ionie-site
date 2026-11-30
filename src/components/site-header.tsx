@@ -1,4 +1,5 @@
 import { headerItems, isCurrent } from "@/config/nav";
+import { SiteLogo } from "@/components/site-logo";
 
 /**
  * Sticky header with the primary CTA on every screen (C2).
@@ -25,7 +26,7 @@ export function SiteHeader({
       </a>
       <header className="site-header">
         <a className="site-logo" href="/" aria-label="ionie, početna">
-          <img src="/logo/lockup-horizontal.svg" alt="" width={112} height={33} />
+          <SiteLogo />
         </a>
         <div className="head-right">
           <nav className="site-nav" aria-label="Glavna">

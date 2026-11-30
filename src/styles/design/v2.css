@@ -313,3 +313,11 @@
 .pic-tile:has(.brand-shot) { align-items: stretch; justify-items: stretch; padding: 0; overflow: hidden; }
 .pic-tile .brand-shot { max-width: min(100%, 800px); height: 100%; margin: 0 auto; }
 .pic-tile .brand-shot img { max-width: 100%; height: 100%; object-fit: cover; object-position: left center; }
+
+/* Narrow phone: hide text on side frames so adjacent cards cannot clip mid-word (matrix 320). */
+@media (max-width: 400px) {
+  .js .frame:not(.is-active) .frame-body,
+  .js .frame:not(.is-active) .frame-tag {
+    display: none;
+  }
+}
