@@ -1,0 +1,142 @@
+.blog-heading-copy,
+.blog-summary {
+  display: grid;
+  gap: 20px;
+}
+
+.blog-heading h1 {
+  overflow-wrap: anywhere;
+}
+
+.blog-notice {
+  color: var(--c-ash);
+}
+
+.blog-date {
+  color: var(--c-ash);
+}
+
+.board.blog-list,
+.board.blog-body {
+  padding-top: 8px;
+}
+
+.blog-card {
+  gap: 20px;
+  min-height: 260px;
+  overflow-wrap: anywhere;
+}
+
+.blog-card h2 a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.blog-card h2 a:hover,
+.blog-card h2 a:focus-visible {
+  text-decoration: underline;
+  text-underline-offset: 0.12em;
+}
+
+.blog-card .t-body {
+  color: var(--c-steel);
+}
+
+.blog-body {
+  align-items: start;
+}
+
+.blog-article {
+  grid-column: 1 / 9;
+  display: block;
+  padding: clamp(24px, 4vw, 56px);
+  overflow-wrap: anywhere;
+}
+
+.tile.blog-article > * {
+  max-width: 68ch;
+}
+
+.tile.blog-article > * + * {
+  margin-top: 24px;
+}
+
+.blog-article h2 {
+  font: var(--fw-heading) var(--fs-h2) / var(--lh-heading) var(--font);
+  font-stretch: var(--fst-heading);
+  letter-spacing: var(--tr-heading);
+}
+
+.blog-article h3 {
+  font: var(--fw-heading) var(--fs-h3) / var(--lh-heading) var(--font);
+  font-stretch: var(--fst-heading);
+  letter-spacing: var(--tr-heading);
+}
+
+.tile.blog-article :is(h2, h3) + * {
+  margin-top: 16px;
+}
+
+.blog-article :is(p, li) {
+  font: var(--fw-body) var(--fs-body) / var(--lh-body) var(--font);
+  letter-spacing: var(--tr-body);
+}
+
+.blog-article :is(ul, ol) {
+  padding-left: 24px;
+}
+
+.blog-article li + li {
+  margin-top: 8px;
+}
+
+.blog-article a {
+  color: var(--c-signal-deep);
+  text-underline-offset: 0.15em;
+}
+
+.blog-article blockquote {
+  margin-left: 0;
+  padding-left: 20px;
+  border-left: 2px solid var(--c-signal-deep);
+}
+
+.blog-article pre {
+  max-width: 100%;
+  padding: 20px;
+  overflow-x: auto;
+  background: var(--c-ink);
+  color: var(--c-paper);
+}
+
+.blog-article table {
+  display: block;
+  overflow-x: auto;
+}
+
+.blog-links {
+  grid-column: 9 / 13;
+  gap: 24px;
+  padding: clamp(24px, 3vw, 40px);
+}
+
+.blog-services {
+  color: var(--c-signal-deep);
+  text-underline-offset: 0.12em;
+}
+
+.blog-links .btn {
+  width: 100%;
+  justify-content: space-between;
+}
+
+@media (max-width: 800px) {
+  .blog-card {
+    min-height: 0;
+  }
+
+  .blog-article,
+  .blog-links {
+    grid-column: 1 / 3;
+  }
+}

@@ -15,8 +15,10 @@ pnpm build && pnpm start
 pnpm test:nav     # nav.ts drives header, phone panel and footer (AC-28/29)
 ```
 
-- Pages: `src/app/{page,usluge,reference,kontakt,privatnost}`. Markup and strings are verbatim from the
+- Pages: `src/app/{page,usluge,reference,kontakt,privatnost,blog}`. Markup and strings are verbatim from the
   design (converted to JSX); change copy only with the design/copy owners.
+- Blog: Markdown files in `content/blog/*.md`, automatically listed at `/blog` and rendered at `/blog/[slug]`.
+  Drafts use `draft: true` and `noindex: true`; only published posts enter the sitemap. See `docs/blog-spec.md`.
 - CSS: `src/styles/design/` (`site.css` holds the brand tokens and shared system; one file per page).
   The only edit is the font `src` (woff2 built from the same Mona Sans variable TTF).
 - Scripts: `public/assets/motion.js` (all pages, via `next/script`), `public/assets/form.js` (home,
