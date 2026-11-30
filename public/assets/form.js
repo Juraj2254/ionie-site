@@ -1,7 +1,5 @@
 /* Shared enquiry form. POST /api/kontakt. Messages are fixed.
-   Sets data-state=idle|sending|success|error on the form.
-   Next.js port: also sends elapsedMs (time since the form was ready) for the
-   server's fill-time spam check; the hidden web_stranica honeypot rides in FormData. */
+   Sets data-state=idle|sending|success|error on the form. */
 (function () {
   const MSG = {
     empty: "Ovo polje je obvezno.",
@@ -13,9 +11,9 @@
   };
   const forms = document.querySelectorAll("form.upit");
   forms.forEach((form) => {
+    const started = Date.now();
     const status = form.querySelector(".form-status");
     const button = form.querySelector('button[type="submit"]');
-    const readyAt = Date.now();
     const setState = (s) => {
       form.setAttribute("data-state", s);
       form.classList.toggle("is-sending", s === "sending");
@@ -63,13 +61,18 @@
       if (button) button.disabled = true;
       if (status) { status.hidden = false; status.textContent = MSG.sending; }
       const body = new FormData(form);
-      body.set("elapsedMs", String(Date.now() - readyAt));
+      body.set("elapsedMs", String(Date.now() - started));
       fetch(form.getAttribute("action") || "/api/kontakt", { method: "POST", body, headers: { Accept: "application/json" } })
         .then((r) => {
           if (!r.ok) throw new Error("send");
-          if (status) status.textContent = MSG.success;
-          form.reset();
-          setState("success");
+          const msg = document.createElement("p");
+          msg.className = "form-success t-lead";
+          msg.tabIndex = -1;
+          msg.setAttribute("role", "status");
+          msg.setAttribute("aria-live", "polite");
+          msg.textContent = MSG.success;
+          form.replaceWith(msg);
+          msg.focus();
         })
         .catch(() => {
           if (status) status.textContent = MSG.send;

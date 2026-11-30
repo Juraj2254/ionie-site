@@ -5,7 +5,7 @@
   margin: 0;
   font: var(--fw-heading) clamp(2.5rem, 1.4rem + 3vw, 4.25rem)/var(--lh-heading) var(--font);
   font-stretch: var(--fst-heading); letter-spacing: var(--tr-heading);
-  hyphens: auto; overflow-wrap: anywhere; text-wrap: balance;
+  hyphens: manual; text-wrap: balance;
 }
 .p-rail-top { display: grid; gap: 20px; justify-items: start; }
 .p-index { display: flex; flex-direction: column; gap: 0; width: 100%; }

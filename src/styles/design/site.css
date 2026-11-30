@@ -76,7 +76,7 @@
   --ease-out: cubic-bezier(.2,.8,.2,1);
   --ease-in-out: cubic-bezier(.65,0,.35,1);
 }
-@font-face { font-family: "Mona Sans"; src: url("/fonts/MonaSans-Variable.woff2") format("woff2-variations"), url("/fonts/MonaSans-Variable.woff2") format("woff2"); font-weight: 200 900; font-stretch: 75% 125%; font-display: swap; }
+@font-face { font-family: "Mona Sans"; src: url("/fonts/MonaSans-Variable.woff2") format("woff2"), url("/fonts/MonaSans-VariableFont_wdth,wght.ttf") format("truetype"); font-weight: 200 900; font-stretch: 75% 125%; font-display: swap; }
 .t-display { font: var(--fw-display) var(--fs-display)/var(--lh-display) var(--font); font-stretch: var(--fst-display); letter-spacing: var(--tr-display); text-transform: uppercase; }
 .t-h1 { font: var(--fw-heading) var(--fs-h1)/var(--lh-heading) var(--font); font-stretch: var(--fst-heading); letter-spacing: var(--tr-heading); }
 .t-h2 { font: var(--fw-heading) var(--fs-h2)/var(--lh-heading) var(--font); font-stretch: var(--fst-heading); letter-spacing: var(--tr-heading); }
@@ -199,7 +199,7 @@ figure, .tile { margin: 0; }
   position: relative;
 }
 .site-logo { display: inline-flex; align-items: center; color: inherit; text-decoration: none; }
-.site-logo img { display: block; width: 112px; height: auto; }
+.site-logo img, .site-logo svg { display: block; width: 112px; height: 33px; }
 .site-nav { display: flex; gap: 28px; align-items: center; }
 .site-nav a {
   color: inherit; text-decoration: none;
@@ -316,6 +316,10 @@ a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visib
 .upit input[type="checkbox"] { width: 20px; height: 20px; margin-top: 2px; flex: none; accent-color: var(--c-ink); }
 .upit .err { color: var(--c-ink); font: var(--fw-body) var(--fs-body)/var(--lh-body) var(--font); }
 .upit .form-status { font: var(--fw-body) var(--fs-body)/var(--lh-body) var(--font); }
+.form-success { margin: 0; max-width: 42rem; font: var(--fw-body) var(--fs-body)/var(--lh-body) var(--font); }
+.form-success:focus { outline: 2px solid var(--c-ink); outline-offset: 4px; }
+.tile.is-signal .form-success { color: var(--c-ink); }
+
 .upit a { color: inherit; }
 .upit.is-sending .btn, .upit.is-sending .krn-cta,
 .upit[data-state="sending"] .btn, .upit[data-state="sending"] .krn-cta { pointer-events: none; }
@@ -440,13 +444,3 @@ a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visib
   .scroll-type p { transform: none !important; }
   .btn, .krn-cta, .tile { transition: none; }
 }
-
-/* ---- Post-port fixes (Next.js port, 2026-11-29) ---- */
-/* Long words (translations, Croatian compounds) wrap inside their tile instead of being clipped. */
-h1, h2, h3, .t-display, .t-h, .t-h3, .t-slogan { overflow-wrap: anywhere; hyphens: auto; }
-.t-slogan span { white-space: normal; }
-/* "Cijenu dobivate u ponudi…" line that replaced the prices (Juraj 22:02) */
-.offer { margin: 0; max-width: 60ch; }
-.offer a { color: inherit; font-weight: 600; text-decoration: underline; text-underline-offset: 0.18em; white-space: nowrap; }
-.offer a span { display: inline-block; margin-left: 0.3em; }
-.offer-end { margin-top: auto; padding-top: 16px; }

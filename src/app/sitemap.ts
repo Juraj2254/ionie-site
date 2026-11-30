@@ -3,7 +3,7 @@ import type { MetadataRoute } from "next";
 import { pages, SITE_ORIGIN } from "@/config/seo";
 
 /**
- * Production sitemap: the five pages of this build, no lastmod until go-live
+ * Production sitemap: the routes in seo.ts (including /blog), no lastmod until go-live
  * (seo-content.md). seo-content.md listed only / and /privatnost because it predates
  * the /usluge, /reference and /kontakt pages; those now exist and are linked from the nav.
  */

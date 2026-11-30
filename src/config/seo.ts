@@ -1,12 +1,8 @@
 import type { Metadata } from "next";
 
 /**
- * Per-page head tags.
- * `/` and `/privatnost`: team-inputs/seo-content.md (verbatim).
- * `/usluge`, `/reference`, `/kontakt`: seo-content.md predates these pages, so title and
- * description come verbatim from the frozen design's own <title> / <meta name="description">.
- * og:image is the static card public/og/ionie-og-1200x630.jpg (scripts/build-og.mjs).
- * No prices anywhere (Juraj 22:02: "makni cijene sa stranice"): not in descriptions, OG or JSON-LD.
+ * Per-page head tags, verbatim from the C2 design pages / copy.md.
+ * og:image is public/og/ionie-og-1200x630.jpg (og-lockup, 1200×630).
  */
 export const SITE_ORIGIN = "https://ionie.io";
 
@@ -15,27 +11,32 @@ export const isProduction = process.env.VERCEL_ENV === "production";
 
 export const pages = {
   "/": {
-    title: "Izrada web stranica | ionie: prodajni prostor, online",
+    title: "ionie: prodajni prostor, online",
     description:
-      "Izrada web stranica, video, mreže i oglasi — u ionieu radimo cijeli put do upita. Brzo, uz AI, dovršeno rukom. Napišite što trebate. Odgovaramo e-mailom.",
+      "Radimo cijeli put do upita: stranicu, video, mreže i oglase. Napišite što trebate, odgovaramo e-mailom.",
   },
   "/usluge": {
-    title: "Usluge · ionie",
+    title: "Paketi Web i Cijeli put | ionie",
     description:
-      "Web ili cijeli put do upita: stranica, video, mreže, oglasi i prihvat upita. Cijenu dobivate u ponudi nakon kratkog razgovora.",
+      "Brže do novih klijenata. Web je gotov u 7 dana, a Cijeli put dodaje video, mreže i oglase. Cijenu dobivate u ponudi.",
   },
   "/reference": {
-    title: "Reference — ionie",
-    description: "Stranice koje smo izradili: pd-aktivnatura.hr i odvis.hr. Otvorite ih i pogledajte kako rade.",
+    title: "Reference | ionie",
+    description:
+      "Novi klijenti, brže. Pogledajte radove na koje smo ponosni: pd-aktivnatura.hr i odvis.hr.",
   },
   "/kontakt": {
-    title: "Kontakt · ionie",
-    description: "Napišite što trebate: web stranicu, Cijeli put ili mjesečnu brigu. Odgovaramo e-mailom.",
+    title: "Kontakt | ionie",
+    description: "Prvi korak do novih klijenata je jedna poruka. Napišite što trebate ili dogovorite poziv.",
   },
   "/privatnost": {
-    title: "Obavijest o privatnosti | ionie",
+    title: "Obavijest o privatnosti · ionie",
     description:
-      "Podatke iz obrasca na ionie.io (ime, e-mail i poruku) koristimo samo da odgovorimo na upit, ne za marketing. Vaša prava i pravo na pritužbu AZOP-u.",
+      "Kako obrađujemo ime, e-mail i poruku iz obrasca na ionie.io: svrha, pravna osnova, primatelji, rok čuvanja i vaša prava.",
+  },
+  "/blog": {
+    title: "Blog | ionie",
+    description: "Objave ionie. Trenutačno nema objava.",
   },
 } as const satisfies Record<string, { title: string; description: string }>;
 
@@ -48,11 +49,7 @@ export const OG_IMAGE = {
   alt: "ionie — Prodajni prostor, online.",
 } as const;
 
-/**
- * JSON-LD for `/`: Organization + WebSite from seo-content.md, minus the "studio" wording
- * (Juraj banned studio framing) and minus anything not in the sources: no address, e-mail,
- * phone, founding date, sameAs, offers or prices. The description is the home hero lead.
- */
+/** JSON-LD for `/`: Organization + WebSite. No personal name, address, offers or prices. */
 export const homeJsonLd = {
   "@context": "https://schema.org",
   "@graph": [
@@ -62,7 +59,6 @@ export const homeJsonLd = {
       name: "ionie",
       url: `${SITE_ORIGIN}/`,
       description: "Radimo cijeli put do upita: stranicu, video, mreže i oglase.",
-      founder: { "@type": "Person", name: "Juraj Vešligaj" },
       logo: {
         "@type": "ImageObject",
         "@id": `${SITE_ORIGIN}/#logo`,

@@ -1,149 +1,17 @@
-// Ported from the frozen design: owner-2 @ 2889dbf, reference/index.html. Strings verbatim; see build-notes.md.
-import Script from "next/script";
-
+import { DesignScripts } from "@/components/design-scripts";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
 import { pageMetadata } from "@/config/seo";
-import "@/styles/design/reference.css";
 
 export const metadata = pageMetadata("/reference");
 
 export default function ReferencePage() {
   return (
     <>
-      <SiteHeader current="/reference" />
-      <main id="sadrzaj">
-        {" "}
-        <section className="board" aria-labelledby="ref-h">
-          {" "}
-          <div className="tile is-paper ref-intro span-8" data-reveal="0">
-            {" "}
-            <h1 id="ref-h" className="t-h">
-              Reference
-            </h1>{" "}
-            <p className="t-lead" data-reveal="1">
-              Dvije stranice koje smo izradili. Otvorite ih i pogledajte kako rade.
-            </p>{" "}
-          </div>{" "}
-          <nav className="tile is-ink ref-role span-4" aria-label="Reference na ovoj stranici" data-reveal="1">
-            {" "}
-            <p className="t-body">Uz svaku stranicu piše što smo radili i što na njoj možete vidjeti.</p>{" "}
-            <a className="ref-jump t-h3" href="#pd-aktivnatura">
-              pd-aktivnatura.hr<span aria-hidden="true">↓</span>
-            </a>{" "}
-            <a className="ref-jump t-h3" href="#odvis">
-              odvis.hr<span aria-hidden="true">↓</span>
-            </a>{" "}
-          </nav>{" "}
-        </section>{" "}
-        <section id="pd-aktivnatura" className="board" aria-label="pd-aktivnatura.hr">
-          {" "}
-          <figure className="tile is-ink ref-stage span-8" data-reveal="1">
-            {" "}
-            <img
-              className="ref-desk"
-              src="/reference/img/pd-aktivnatura-1440.webp"
-              alt="Naslovnica pd-aktivnatura.hr na računalu: planinski vrhovi pod oblacima i naslov Otkrij prirodu s nama."
-              width="1440"
-              height="900"
-              loading="eager"
-              fetchPriority="high"
-            />{" "}
-            <img
-              className="ref-phone"
-              src="/reference/img/pd-aktivnatura-390.webp"
-              alt="Ista naslovnica na mobitelu."
-              width="390"
-              height="844"
-              loading="lazy"
-            />{" "}
-          </figure>{" "}
-          <article className="tile ref-info span-4" data-reveal="2">
-            {" "}
-            <div>
-              {" "}
-              <h2 className="t-h3">Planinarsko društvo AktivNatura</h2> <p className="t-body">pd-aktivnatura.hr</p>{" "}
-            </div>{" "}
-            <div>
-              {" "}
-              <p className="t-body">Na stranici:</p>{" "}
-              <ul className="t-body">
-                {" "}
-                <li data-reveal="2">naslovnica s velikom fotografijom planina i pozivom na kalendar izleta</li>{" "}
-                <li data-reveal="3">predstavljanje društva</li> <li data-reveal="4">popis izleta s galerijom</li>{" "}
-                <li data-reveal="5">blog sa savjetima</li> <li data-reveal="6">kontakt</li>{" "}
-              </ul>{" "}
-            </div>{" "}
-            <div className="ref-meta" data-reveal="7">
-              {" "}
-              <p className="t-body">Naš posao: izrada web stranice.</p>{" "}
-              <a className="ref-link t-body" href="https://pd-aktivnatura.hr/" target="_blank" rel="noopener">
-                Otvorite pd-aktivnatura.hr<span aria-hidden="true"> ↗</span>
-              </a>{" "}
-            </div>{" "}
-          </article>{" "}
-        </section>{" "}
-        <section id="odvis" className="board" aria-label="odvis.hr">
-          {" "}
-          <article className="tile is-tint ref-info span-4" data-reveal="4">
-            {" "}
-            <div>
-              {" "}
-              <h2 className="t-h3">Odvjetnički ured Vešligaj i Sliepčević</h2> <p className="t-body">odvis.hr</p>{" "}
-            </div>{" "}
-            <div>
-              {" "}
-              <p className="t-body">Na stranici:</p>{" "}
-              <ul className="t-body">
-                {" "}
-                <li data-reveal="2">područja prakse: javna nabava, radno pravo, opće pravne usluge</li>{" "}
-                <li data-reveal="3">praksa pred DKOM-om</li> <li data-reveal="4">predstavljanje ureda</li>{" "}
-                <li data-reveal="5">kontakt</li> <li data-reveal="6">hrvatska i engleska verzija</li>{" "}
-              </ul>{" "}
-            </div>{" "}
-            <div className="ref-meta" data-reveal="7">
-              {" "}
-              <p className="t-body">Naš posao: izrada web stranice.</p>{" "}
-              <a className="ref-link t-body" href="https://odvis.hr/" target="_blank" rel="noopener">
-                Otvorite odvis.hr<span aria-hidden="true"> ↗</span>
-              </a>{" "}
-            </div>{" "}
-          </article>{" "}
-          <figure className="tile is-ink2 ref-stage span-8" data-reveal="3">
-            {" "}
-            <img
-              className="ref-desk"
-              src="/reference/img/odvis-1440.webp"
-              alt="Naslovnica odvis.hr na računalu: tamna fotografija oštrih bridova zgrade i veliki bijeli naslov."
-              width="1440"
-              height="900"
-              loading="lazy"
-            />{" "}
-            <img
-              className="ref-phone"
-              src="/reference/img/odvis-390.webp"
-              alt="Ista naslovnica na mobitelu."
-              width="390"
-              height="844"
-              loading="lazy"
-            />{" "}
-          </figure>{" "}
-        </section>{" "}
-        <section className="board" aria-labelledby="ref-cta-h">
-          {" "}
-          <div className="tile is-signal ref-cta span-12" data-reveal="0">
-            {" "}
-            <h2 id="ref-cta-h" className="t-h">
-              Sljedeća može biti vaša.
-            </h2>{" "}
-            <a className="btn" href="/kontakt">
-              Javite se<span aria-hidden="true">→</span>
-            </a>{" "}
-          </div>{" "}
-        </section>{" "}
-      </main>
-      <SiteFooter />
-      <Script src="/reference/reference.js" strategy="afterInteractive" />
+      <SiteHeader current="/reference"></SiteHeader>
+      <main id="sadrzaj">{" "}<section className="board" aria-labelledby="h1">{" "}<div className="lead-tile" data-reveal="0">{" "}<h1 id="h1">Novi klijenti, brže.</h1>{" "}<div>{" "}<p className="t-lead">Izdvojili smo radove na koje smo ponosni.</p>{" "}<div className="cta-pair" style={{marginTop: "20px"}}><a className="btn" href="/kontakt">Javite se</a></div>{" "}</div>{" "}</div>{" "}<div className="pic-tile" data-reveal="1"><img src="/img/undraw/marketing-analysis_2u5r.svg" alt="" width="340" height="260" /></div>{" "}</section>{" "}<section className="board" aria-label="Reference">{" "}<div className="sec-h" style={{display: "flex", justifyContent: "flex-end"}}>{" "}<div className="seg" role="radiogroup" aria-label="Prikaz" data-seg=".device">{" "}<span className="seg-pill" aria-hidden="true"></span>{" "}<button type="button" role="radio" aria-checked="true" data-view="desk">Računalo</button>{" "}<button type="button" role="radio" aria-checked="false" data-view="phone" tabIndex={-1}>Mobitel</button>{" "}</div>{" "}</div>{" "}<article className="tile span-6" data-reveal="0" style={{padding: "0"}}>{" "}<div className="device" data-view="desk"><img className="shot-desk" src="/reference/img/pd-aktivnatura-1440.webp" alt="Stranica pd-aktivnatura.hr na računalu" width="1440" height="786" loading="lazy" /><img className="shot-phone" src="/reference/img/pd-aktivnatura-390.webp" alt="Stranica pd-aktivnatura.hr na mobitelu" width="390" height="844" loading="lazy" /></div>{" "}<div style={{padding: "20px 24px", display: "grid", gap: "8px"}}><h2 className="t-h3">pd-aktivnatura.hr</h2><a className="call-link" href="https://pd-aktivnatura.hr" target="_blank" rel="noopener">Otvorite stranicu</a></div>{" "}</article>{" "}<article className="tile span-6" data-reveal="1" style={{padding: "0"}}>{" "}<div className="device" data-view="desk"><img className="shot-desk" src="/reference/img/odvis-1440.webp" alt="Stranica odvis.hr na računalu" width="1440" height="786" loading="lazy" /><img className="shot-phone" src="/reference/img/odvis-390.webp" alt="Stranica odvis.hr na mobitelu" width="390" height="844" loading="lazy" /></div>{" "}<div style={{padding: "20px 24px", display: "grid", gap: "8px"}}><h2 className="t-h3">Odvjetnički ured Vešligaj i Sliepčević</h2><p className="t-small">odvis.hr</p><a className="call-link" href="https://odvis.hr" target="_blank" rel="noopener">Otvorite stranicu</a></div>{" "}</article>{" "}</section>{" "}</main>
+      <SiteFooter ></SiteFooter>
+      <DesignScripts src={["/assets/motion.js", "/assets/v2.js"]} />
     </>
   );
 }
