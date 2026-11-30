@@ -16,14 +16,18 @@ export const metadata: Metadata = {
   robots: { index: false, follow: false },
   alternates: {
     canonical: `${SITE_ORIGIN}/blog/predlozak`,
-    languages: { hr: `${SITE_ORIGIN}/blog/predlozak`, "x-default": `${SITE_ORIGIN}/blog/predlozak` },
+    languages: {
+      hr: `${SITE_ORIGIN}/blog/predlozak`,
+      en: `${SITE_ORIGIN}/en/blog/predlozak`,
+      "x-default": `${SITE_ORIGIN}/blog/predlozak`,
+    },
   },
 };
 
 export default function BlogPostTemplatePage() {
   return (
     <>
-      <SiteHeader current="/blog" ctaHref="/kontakt"></SiteHeader>
+      <SiteHeader current="/blog" ctaHref="/kontakt" languageHref="/en/blog/predlozak"></SiteHeader>
       <main id="sadrzaj">
         <section className="board" aria-labelledby="h1">
           <div className="lead-tile">

@@ -1,7 +1,14 @@
 /* Shared enquiry form. POST /api/kontakt. Messages are fixed.
    Sets data-state=idle|sending|success|error on the form. */
 (function () {
-  const MSG = {
+  const MSG = document.documentElement.lang === "en" ? {
+    empty: "This field is required.",
+    email: "Enter an email address with @ and a domain.",
+    consent: "Confirm that you have read the Privacy notice.",
+    send: "Your enquiry was not sent. Please try again.",
+    sending: "Sending...",
+    success: "Thank you. Your enquiry has been sent. We will reply by email."
+  } : {
     empty: "Ovo polje je obvezno.",
     email: "Unesite e-mail s @ i domenom.",
     consent: "Potvrdite da ste pročitali Obavijest o privatnosti.",

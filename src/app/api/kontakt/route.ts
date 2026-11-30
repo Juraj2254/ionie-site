@@ -5,7 +5,7 @@ import { sendEnquiry, readBrevoConfig } from "@/lib/brevo";
 import {
   HONEYPOT_FIELD,
   MIN_FILL_MS,
-  contactRequestSchema,
+  contactRequestSchemaFor,
   type ContactFields,
   type ContactResponse,
 } from "@/lib/contact";
@@ -53,7 +53,8 @@ export async function POST(request: Request) {
     return reply({ ok: false, error: "bad_request" }, 400);
   }
 
-  const parsed = contactRequestSchema.safeParse(body);
+  const locale = new URL(request.url).searchParams.get("lang") === "en" ? "en" : "hr";
+  const parsed = contactRequestSchemaFor(locale).safeParse(body);
   if (!parsed.success) {
     const { fieldErrors } = z.flattenError(parsed.error);
     return reply({ ok: false, error: "validation", fieldErrors }, 400);

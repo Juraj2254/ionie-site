@@ -1,33 +1,48 @@
 import { z } from "zod";
 
-/**
- * Contact form contract for POST /api/kontakt.
- * The visible messages live in /assets/form.js (frozen design, verbatim); the server
- * reuses the same strings so a 400 never says something the design does not.
- */
-const MSG = {
-  empty: "Ovo polje je obvezno.",
-  email: "Unesite e-mail s @ i domenom.",
-  consent: "Potvrdite da ste pročitali Obavijest o privatnosti.",
+/** Contact form contract for POST /api/kontakt, with matching client and server messages. */
+const MESSAGES = {
+  hr: {
+    empty: "Ovo polje je obvezno.",
+    email: "Unesite e-mail s @ i domenom.",
+    consent: "Potvrdite da ste pročitali Obavijest o privatnosti.",
+  },
+  en: {
+    empty: "This field is required.",
+    email: "Enter an email address with @ and a domain.",
+    consent: "Confirm that you have read the Privacy notice.",
+  },
 } as const;
-export const contactFieldsSchema = z.object({
-  ime: z.string().trim().min(1, MSG.empty).max(120),
-  email: z.string().trim().min(1, MSG.empty).max(254).pipe(z.email(MSG.email)),
-  poruka: z.string().trim().min(1, MSG.empty).max(5000),
-  privola: z.literal(true, MSG.consent),
-});
+
+export type ContactLocale = keyof typeof MESSAGES;
+
+function fieldsSchemaFor(locale: ContactLocale) {
+  const messages = MESSAGES[locale];
+  return z.object({
+    ime: z.string().trim().min(1, messages.empty).max(120),
+    email: z.string().trim().min(1, messages.empty).max(254).pipe(z.email(messages.email)),
+    poruka: z.string().trim().min(1, messages.empty).max(5000),
+    privola: z.literal(true, messages.consent),
+  });
+}
+
+export const contactFieldsSchema = fieldsSchemaFor("hr");
 
 export type ContactFields = z.infer<typeof contactFieldsSchema>;
 
-/** Spam checks (brief §7): hidden honeypot + minimum fill time, checked on the server. */
+/** Spam checks: hidden honeypot + minimum fill time, checked on the server. */
 export const MIN_FILL_MS = 3000;
 export const HONEYPOT_FIELD = "web_stranica";
 
-export const contactRequestSchema = contactFieldsSchema.extend({
-  [HONEYPOT_FIELD]: z.string().max(500).optional().default(""),
-  /** ms since the form was rendered, measured on the client */
-  elapsedMs: z.number().int().nonnegative().max(86_400_000),
-});
+export function contactRequestSchemaFor(locale: ContactLocale) {
+  return fieldsSchemaFor(locale).extend({
+    [HONEYPOT_FIELD]: z.string().max(500).optional().default(""),
+    /** ms since the form was rendered, measured on the client */
+    elapsedMs: z.number().int().nonnegative().max(86_400_000),
+  });
+}
+
+export const contactRequestSchema = contactRequestSchemaFor("hr");
 
 export type ContactRequest = z.infer<typeof contactRequestSchema>;
 

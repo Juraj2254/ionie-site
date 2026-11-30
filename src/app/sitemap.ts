@@ -1,12 +1,14 @@
 import type { MetadataRoute } from "next";
 
-import { pages, SITE_ORIGIN } from "@/config/seo";
+import { pages, pageUrl, type PagePath } from "@/config/seo";
 
-/**
- * Production sitemap: the routes in seo.ts (including /blog), no lastmod until go-live
- * (seo-content.md). seo-content.md listed only / and /privatnost because it predates
- * the /usluge, /reference and /kontakt pages; those now exist and are linked from the nav.
- */
+/** Croatian is the default. The noindex article templates stay out of the sitemap. */
 export default function sitemap(): MetadataRoute.Sitemap {
-  return Object.keys(pages).map((path) => ({ url: `${SITE_ORIGIN}${path === "/" ? "/" : path}` }));
+  return (Object.keys(pages) as PagePath[]).flatMap((path) => {
+    const languages = { hr: pageUrl(path, "hr"), en: pageUrl(path, "en"), "x-default": pageUrl(path, "hr") };
+    return [
+      { url: pageUrl(path, "hr"), alternates: { languages } },
+      { url: pageUrl(path, "en"), alternates: { languages } },
+    ];
+  });
 }

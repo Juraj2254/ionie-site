@@ -9,7 +9,9 @@
   if (!btn || !label) return;
   const reduce = window.matchMedia("(prefers-reduced-motion: reduce)");
   const PHASE = { idle: "idle", sending: "loading", success: "success", error: "error" };
-  const LABEL = { idle: "Javite se", success: "Poslano", error: "Pokušajte ponovno" };
+  const LABEL = document.documentElement.lang === "en"
+    ? { idle: "Get in touch", success: "Sent", error: "Try again" }
+    : { idle: "Javite se", success: "Poslano", error: "Pokušajte ponovno" };
   let phase = "idle";
   let resetTimer = 0;
 
