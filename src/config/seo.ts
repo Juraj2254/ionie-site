@@ -7,7 +7,8 @@ import type { Metadata } from "next";
 export const SITE_ORIGIN = "https://ionie.io";
 
 /** Only the production deployment may be indexed; every preview carries noindex, nofollow (AC-18). */
-export const isProduction = process.env.VERCEL_ENV === "production";
+export const isProduction =
+  process.env.VERCEL_ENV === "production" || process.env.NEXT_PUBLIC_IONIE_PRODUCTION === "true";
 
 export const pages = {
   "/": {
