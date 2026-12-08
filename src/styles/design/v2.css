@@ -3,7 +3,7 @@
 
 /* ---------- Header: sticky, primary CTA on every screen ---------- */
 .site-header { position: sticky; top: 0; z-index: 30; }
-.site-header .site-cta { min-height: 44px; font-size: 17px; padding: 0 16px; }
+.site-header .site-cta { min-height: 44px; font-size: 17px; padding: 0 16px; white-space: nowrap; }
 .site-header .head-right { display: flex; align-items: center; gap: 28px; }
 .site-header .language-switch {
   display: inline-flex; align-items: center; justify-content: center;

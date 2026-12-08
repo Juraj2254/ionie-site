@@ -1,28 +1,931 @@
-/* /reference/ page-only styles. Shared system lives in /assets/site.css. */
-.ref-intro { min-height: 280px; justify-content: space-between; }
-.ref-intro .t-lead { max-width: 34ch; }
-.ref-role { min-height: 280px; justify-content: flex-end; gap: 4px; }
-.ref-role .t-body { margin-bottom: 16px; color: var(--c-ash); }
-.ref-jump { display: flex; justify-content: space-between; align-items: center; width: 100%; min-height: 44px; color: inherit; text-decoration: none; transition: transform var(--dur-fast, .15s) var(--ease-out, ease-out); }
-.ref-jump:hover, .ref-jump:focus-visible { transform: translateX(4px); text-decoration: underline; text-underline-offset: 4px; }
-@media (prefers-reduced-motion: reduce) { .ref-jump:hover, .ref-jump:focus-visible { transform: none; } }
-html { scroll-padding-top: 88px; }
-.ref-stage { position: relative; overflow: hidden; padding: 40px 40px 0; min-height: 520px; display: block; }
-.tile.ref-stage .ref-desk { position: relative; z-index: 1; display: block; width: 100%; height: auto; aspect-ratio: 1440 / 900; object-fit: cover; object-position: top; transition: translate var(--dur-base, .3s) var(--ease-out, ease-out); }
-.tile.ref-stage .ref-phone { z-index: 2; position: absolute; right: 40px; bottom: -40px; width: 22%; max-width: 200px; height: auto; aspect-ratio: 390 / 844; object-fit: cover; object-position: top; border: 6px solid var(--c-ink); border-radius: 22px; transition: translate var(--dur-base, .3s) var(--ease-out, ease-out); }
-.ref-stage:hover .ref-desk { translate: 0 -6px; }
-.ref-stage:hover .ref-phone { translate: 0 -10px; }
-.tile.ref-stage .ref-phone { transition: translate var(--dur-base, .3s) var(--ease-out, ease-out); will-change: transform; }
-.ref-info { gap: 20px; justify-content: space-between; }
-.ref-info ul { padding-left: 1.1em; display: grid; gap: 6px; }
-.ref-meta { padding-top: 12px; }
-.ref-link { display: inline-flex; align-items: center; min-height: 44px; color: inherit; font-weight: 600; text-underline-offset: 4px; }
-.ref-cta { min-height: 260px; justify-content: space-between; align-items: flex-start; gap: 24px; }
-@media (max-width: 800px) {
-  .ref-intro, .ref-role { min-height: 0; }
-  .ref-stage { padding: 20px 20px 0; min-height: 0; }
-  .tile.ref-stage .ref-phone { z-index: 2; right: 20px; bottom: -24px; width: 30%; border-width: 4px; border-radius: 14px; }
+/* Reference (Work) & Case Study system — built on ionie tokens and Construct Design primitives. */
+
+/* ---------- Shared bands & rhythm ---------- */
+.work-page,
+.cs-page {
+  background: var(--c-paper);
+  color: var(--c-ink);
 }
+
+.home-kron-wrap {
+  --design-h: calc(100svh - 84px);
+  width: 100%;
+  background: var(--c-signal);
+}
+
+.work-hero-band {
+  padding-top: clamp(40px, 5vw, 72px);
+}
+
+.work-hero-top {
+  display: grid;
+  gap: 14px;
+  max-width: 62rem;
+  margin-bottom: clamp(32px, 4.5vw, 56px);
+}
+
+.work-hero-kicker {
+  margin: 0;
+  font: 600 14px/1.2 var(--font);
+  color: var(--c-signal);
+}
+
+.work-hero-title {
+  margin: 0;
+  font: var(--fw-display) clamp(2.5rem, 1.4rem + 4.4vw, 5.25rem)/0.96 var(--font);
+  font-stretch: var(--fst-display);
+  letter-spacing: var(--tr-display);
+  color: var(--c-paper);
+}
+
+.work-hero-lead {
+  max-width: 56ch;
+  color: var(--c-ash);
+}
+
+.work-band,
+.cs-band {
+  padding: clamp(64px, 8vw, 128px) clamp(20px, 3vw, 48px);
+}
+
+.work-band-ink,
+.cs-band-ink {
+  background: var(--c-ink);
+  color: var(--c-paper);
+}
+
+.work-band-paper,
+.cs-band-paper {
+  background: var(--c-paper);
+  color: var(--c-ink);
+}
+
+.work-band-white,
+.cs-band-white {
+  background: var(--c-white);
+  color: var(--c-ink);
+}
+
+.work-inner,
+.cs-inner {
+  width: min(100%, 1360px);
+  margin: 0 auto;
+}
+
+.cs-on-ink {
+  color: var(--c-paper);
+}
+
+.cs-on-ink-muted {
+  color: var(--c-ash);
+}
+
+.work-band-ink :is(a, button):focus-visible,
+.cs-band-ink :is(a, button):focus-visible {
+  outline-color: var(--c-paper);
+}
+
+/* ---------- Work page: WorkRows + interactive preview stage ---------- */
+.work-index-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  gap: clamp(28px, 4vw, 64px);
+  align-items: start;
+}
+
+.work-index-col {
+  display: grid;
+  gap: 28px;
+}
+
+.work-ink-h {
+  color: var(--c-paper);
+}
+
+.work-rows-box {
+  width: 100%;
+}
+
+.work-stage-link {
+  display: grid;
+  gap: 16px;
+  text-decoration: none;
+  color: var(--c-paper);
+  background: var(--c-ink-2);
+  padding: clamp(16px, 2vw, 24px);
+}
+
+.work-stage-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.work-stage-domain {
+  font: var(--fw-heading) clamp(1.125rem, 1rem + 0.5vw, 1.375rem)/1.1 var(--font);
+  font-stretch: var(--fst-heading);
+}
+
+.work-stage-cta {
+  font: 600 15px/1.2 var(--font);
+  color: var(--c-signal);
+}
+
+.work-stage-link:hover .work-stage-cta {
+  text-decoration: underline;
+  text-underline-offset: 0.22em;
+}
+
+.work-stage-frames {
+  position: relative;
+  padding-bottom: 32px;
+}
+
+.work-stage-desk {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1440 / 786;
+  object-fit: cover;
+  object-position: top center;
+  background: var(--c-ink);
+}
+
+.work-stage-phone {
+  position: absolute;
+  right: clamp(12px, 2vw, 24px);
+  bottom: 0;
+  width: 22%;
+  min-width: 84px;
+  max-width: 150px;
+  height: auto;
+  aspect-ratio: 390 / 844;
+  object-fit: cover;
+  object-position: top center;
+  border: 5px solid var(--c-ink);
+  border-radius: 14px;
+  box-shadow: 0 20px 40px -16px rgba(0, 0, 0, 0.7);
+}
+
+/* ---------- Work page: Dual editorial case study cards ---------- */
+.work-sec-head,
+.cs-sec-head {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  gap: clamp(16px, 3vw, 48px);
+  align-items: end;
+  margin-bottom: clamp(32px, 5vw, 64px);
+}
+
+.work-sec-intro,
+.cs-sec-lead {
+  max-width: 54ch;
+}
+
+.work-cases-stack {
+  display: grid;
+  gap: clamp(24px, 3vw, 40px);
+}
+
+.work-case-card {
+  display: grid;
+  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  background: var(--c-white);
+  color: var(--c-ink);
+}
+
+.work-case-card.is-flipped .work-case-media {
+  order: 2;
+}
+
+.work-case-media {
+  position: relative;
+  display: block;
+  background: var(--c-ink);
+  padding: clamp(18px, 2.5vw, 32px) clamp(18px, 2.5vw, 32px) clamp(32px, 4vw, 48px);
+  text-decoration: none;
+  overflow: hidden;
+}
+
+.work-case-desk {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1440 / 786;
+  object-fit: cover;
+  object-position: top center;
+  transition: transform var(--dur-base) var(--ease-out);
+}
+
+.work-case-phone {
+  position: absolute;
+  right: clamp(16px, 2.5vw, 32px);
+  bottom: clamp(12px, 2vw, 24px);
+  width: 21%;
+  min-width: 78px;
+  max-width: 152px;
+  height: auto;
+  aspect-ratio: 390 / 844;
+  object-fit: cover;
+  object-position: top center;
+  border: 5px solid var(--c-ink);
+  border-radius: 14px;
+  box-shadow: 0 22px 44px -18px rgba(0, 0, 0, 0.72);
+  transition: transform var(--dur-base) var(--ease-out);
+}
+
+.work-case-media:hover .work-case-desk {
+  transform: translateY(-4px);
+}
+
+.work-case-media:hover .work-case-phone {
+  transform: translateY(-8px);
+}
+
+.work-case-body {
+  padding: clamp(24px, 3.2vw, 44px);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+.work-case-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 12px;
+  font: var(--fw-label) 14px/1.2 var(--font);
+  color: var(--c-steel);
+  font-variant-numeric: tabular-nums;
+}
+
+.work-case-name {
+  margin: 0;
+  font: var(--fw-heading) clamp(1.75rem, 1.3rem + 1.5vw, 2.5rem)/1.04 var(--font);
+  font-stretch: var(--fst-heading);
+  letter-spacing: var(--tr-heading);
+}
+
+.work-case-summary {
+  max-width: 48ch;
+}
+
+.work-case-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.work-case-tags li {
+  background: var(--c-paper);
+  color: var(--c-ink);
+  padding: 6px 12px;
+  font: var(--fw-label) 13px/1.2 var(--font);
+}
+
+.work-case-actions {
+  padding-top: 8px;
+}
+
+/* ---------- Work page: Method band ---------- */
+.work-method-heading {
+  margin-bottom: clamp(28px, 4vw, 52px);
+}
+
+.work-method-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(20px, 3vw, 40px);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.work-method-item {
+  display: grid;
+  align-content: start;
+  gap: 12px;
+  padding-top: 20px;
+  border-top: 1px solid var(--c-line);
+}
+
+.work-method-num {
+  font: 600 13px/1 var(--font);
+  color: var(--c-signal-deep);
+  font-variant-numeric: tabular-nums;
+}
+
+/* ---------- Case Study: Hero ---------- */
+.cs-hero {
+  padding-top: clamp(32px, 4vw, 56px);
+}
+
+.cs-back {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--c-ash);
+  text-decoration: none;
+  font: 600 15px/1.2 var(--font);
+  margin-bottom: clamp(20px, 3vw, 36px);
+}
+
+.cs-back:hover {
+  color: var(--c-paper);
+  text-decoration: underline;
+  text-underline-offset: 0.22em;
+}
+
+.cs-hero-head {
+  display: grid;
+  gap: 16px;
+  max-width: 68rem;
+}
+
+.cs-domain-label {
+  margin: 0;
+  font: 600 15px/1.2 var(--font);
+  color: var(--c-signal);
+  letter-spacing: 0.01em;
+}
+
+.cs-title {
+  margin: 0;
+  font: var(--fw-display) clamp(2.5rem, 1.4rem + 4.4vw, 5.25rem)/0.96 var(--font);
+  font-stretch: var(--fst-display);
+  letter-spacing: var(--tr-display);
+  color: var(--c-paper);
+}
+
+.cs-lead {
+  max-width: 56ch;
+  color: var(--c-paper);
+}
+
+.cs-meta-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 20px;
+  margin: clamp(28px, 4vw, 48px) 0;
+  padding: 20px 0;
+  border-top: 1px solid rgba(224, 225, 223, 0.16);
+  border-bottom: 1px solid rgba(224, 225, 223, 0.16);
+}
+
+.cs-meta-cell {
+  display: grid;
+  gap: 6px;
+  align-content: start;
+}
+
+.cs-meta-cell dt {
+  font: 600 13px/1.2 var(--font);
+  color: var(--c-ash);
+}
+
+.cs-meta-cell dd {
+  margin: 0;
+  font: 500 16px/1.35 var(--font);
+  color: var(--c-paper);
+}
+
+.cs-hero-stage {
+  position: relative;
+  padding-bottom: clamp(24px, 3vw, 44px);
+}
+
+.cs-hero-desk {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1440 / 786;
+  object-fit: cover;
+  object-position: top center;
+  background: var(--c-ink-2);
+}
+
+.cs-hero-phone {
+  position: absolute;
+  right: clamp(16px, 3vw, 40px);
+  bottom: 0;
+  width: 20%;
+  min-width: 88px;
+  max-width: 210px;
+  height: auto;
+  aspect-ratio: 390 / 844;
+  object-fit: cover;
+  object-position: top center;
+  border: 6px solid var(--c-ink);
+  border-radius: 18px;
+  box-shadow: 0 28px 60px -20px rgba(0, 0, 0, 0.8);
+}
+
+/* ---------- Case Study: Before & After ---------- */
+.cs-compare {
+  width: 100%;
+}
+
+.cs-compare .icx {
+  width: 100%;
+  aspect-ratio: 1440 / 786;
+  border-radius: 4px;
+}
+
+.cs-compare .icx-layer > img {
+  object-position: top center;
+}
+
+.cs-compare .icx-tag-before {
+  background: #0D0D0D;
+  color: #E0E1DF;
+}
+
+.cs-compare .icx-tag-after {
+  background: rgba(13, 13, 13, 0.86);
+  color: #FFFFFF;
+}
+
+.cs-ba-notes {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+  margin-top: 16px;
+}
+
+.cs-ba-col {
+  padding: clamp(20px, 2.8vw, 36px);
+  display: grid;
+  gap: 14px;
+  align-content: start;
+}
+
+.cs-ba-before {
+  background: var(--c-white);
+  color: var(--c-ink);
+}
+
+.cs-ba-after {
+  background: var(--c-ink);
+  color: var(--c-paper);
+}
+
+.cs-ba-col ul {
+  margin: 0;
+  padding-left: 1.2em;
+  display: grid;
+  gap: 8px;
+  font: var(--fw-body) var(--fs-body)/var(--lh-body) var(--font);
+}
+
+/* ---------- Case Study: Thesis (ReadingLight) + FigureRows ---------- */
+.cs-thesis-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  gap: clamp(24px, 4vw, 56px);
+  align-items: stretch;
+}
+
+.cs-reading-box {
+  background: var(--c-white);
+  color: var(--c-ink);
+  border-radius: 4px;
+  height: clamp(420px, 40vw, 520px);
+  overflow: hidden;
+}
+
+.cs-reading-box .rlt-head {
+  color: var(--c-steel);
+}
+
+.cs-reading-box .rlt-text {
+  font-size: clamp(18px, min(4.3cqw, 5.4cqh), 30px);
+  line-height: 1.3;
+}
+
+.cs-reading-box .rlt-w {
+  opacity: calc(0.42 + var(--w) * 0.58);
+}
+
+.cs-reading-box .rlt-w[data-mark] {
+  opacity: calc(0.42 + max(var(--w), var(--m)) * 0.58);
+}
+
+.cs-reading-box .rlt-foot {
+  color: var(--c-steel);
+}
+
+.cs-figures-box {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 20px;
+  color: var(--c-paper);
+}
+
+.cs-figures-heading {
+  color: var(--c-ash);
+}
+
+.cs-figures-box .fgr-root {
+  width: 100%;
+  color: var(--c-paper);
+}
+
+.cs-figures-box .fgr-txt {
+  opacity: 1;
+  transform: none;
+}
+
+.cs-figures-box .fgr-txt span {
+  opacity: 0.78;
+}
+
+/* ---------- Case Study: Creation Journey ---------- */
+.cs-phases {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+}
+
+.cs-phase-row {
+  display: grid;
+  grid-template-columns: minmax(0, 3fr) minmax(0, 9fr);
+  gap: clamp(16px, 3vw, 48px);
+  padding: clamp(24px, 3.2vw, 40px) 0;
+  border-top: 1px solid var(--c-line);
+}
+
+.cs-phase-row:last-child {
+  border-bottom: 1px solid var(--c-line);
+}
+
+.cs-phase-index {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.cs-phase-num {
+  font: var(--fw-heading) clamp(1.5rem, 1.2rem + 1vw, 2.25rem)/1 var(--font);
+  font-variant-numeric: tabular-nums;
+  color: var(--c-signal-deep);
+}
+
+.cs-phase-date {
+  font: var(--fw-label) 14px/1.3 var(--font);
+  color: var(--c-steel);
+  font-variant-numeric: tabular-nums;
+}
+
+.cs-phase-content {
+  display: grid;
+  gap: 12px;
+  max-width: 65ch;
+}
+
+.cs-phase-title {
+  margin: 0;
+  font: var(--fw-heading) clamp(1.375rem, 1.15rem + 0.8vw, 1.875rem)/1.12 var(--font);
+  font-stretch: var(--fst-heading);
+  letter-spacing: var(--tr-heading);
+}
+
+.cs-phase-summary {
+  color: var(--c-ink);
+}
+
+.cs-phase-list {
+  margin: 4px 0 0;
+  padding-left: 1.2em;
+  display: grid;
+  gap: 6px;
+  font: var(--fw-body) var(--fs-body)/var(--lh-body) var(--font);
+  color: var(--c-steel);
+}
+
+/* ---------- Case Study: Live Design System & ImageAccordion ---------- */
+.cs-system-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 6fr) minmax(0, 6fr);
+  gap: clamp(28px, 4vw, 56px);
+  margin-bottom: clamp(40px, 6vw, 72px);
+}
+
+.cs-palette-block,
+.cs-type-block {
+  display: grid;
+  gap: 20px;
+  align-content: start;
+}
+
+.cs-swatches {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.cs-swatch {
+  background: var(--c-ink-2);
+  display: grid;
+  grid-template-rows: 76px auto;
+}
+
+.cs-swatch-chip {
+  display: flex;
+  align-items: flex-end;
+  padding: 10px 12px;
+  font: 600 13px/1 ui-monospace, "SF Mono", Menlo, monospace;
+  box-shadow: inset 0 0 0 1px rgba(224, 225, 223, 0.14);
+}
+
+.cs-swatch-info {
+  padding: 12px;
+  display: grid;
+  gap: 4px;
+}
+
+.cs-swatch-info strong {
+  font: 600 15px/1.2 var(--font);
+  color: var(--c-paper);
+}
+
+.cs-swatch-info span {
+  font: 450 13px/1.35 var(--font);
+  color: var(--c-ash);
+}
+
+.cs-specimens {
+  display: grid;
+  gap: 12px;
+}
+
+.cs-specimen {
+  background: var(--c-ink-2);
+  padding: 20px;
+  display: grid;
+  gap: 10px;
+}
+
+.cs-specimen-top {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  font: 600 13px/1.2 var(--font);
+  color: var(--c-ash);
+}
+
+.cs-specimen-sample {
+  margin: 0;
+  font: var(--fw-heading) clamp(1.375rem, 1.1rem + 1vw, 2rem)/1.12 var(--font);
+  color: var(--c-paper);
+}
+
+.cs-specimen-notes {
+  margin: 0;
+  font: 450 14px/1.45 var(--font);
+  color: var(--c-ash);
+}
+
+.cs-accordion-wrap {
+  display: grid;
+  gap: 20px;
+}
+
+.cs-accordion-wrap .ia.ia-full .ia-strip:not([data-open="true"]) .ia-shade {
+  background: rgba(13, 13, 13, 0.58);
+}
+
+/* ---------- Case Study: Full Screen Gallery & Mobile Showcase ---------- */
+.cs-gallery-heading {
+  margin-bottom: clamp(28px, 4vw, 48px);
+}
+
+.cs-screens-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(16px, 2vw, 24px);
+}
+
+.cs-screen-card {
+  margin: 0;
+  background: var(--c-white);
+  display: grid;
+  grid-template-rows: auto 1fr;
+}
+
+.cs-screen-frame {
+  background: var(--c-ink);
+  overflow: hidden;
+}
+
+.cs-screen-frame img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1440 / 900;
+  object-fit: cover;
+  object-position: top center;
+}
+
+.cs-screen-cap {
+  padding: 18px 20px 22px;
+  display: grid;
+  gap: 8px;
+  align-content: start;
+}
+
+.cs-screen-cap-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.cs-screen-cap-head strong {
+  font: var(--fw-heading) 18px/1.2 var(--font);
+}
+
+.cs-screen-cap-head span {
+  font: 500 13px/1.2 ui-monospace, "SF Mono", Menlo, monospace;
+  color: var(--c-steel);
+}
+
+.cs-screen-cap p {
+  margin: 0;
+  font: var(--fw-body) 15px/1.45 var(--font);
+  color: var(--c-steel);
+}
+
+.cs-mobile-showcase {
+  margin-top: clamp(48px, 6vw, 84px);
+  padding: clamp(24px, 3.5vw, 48px);
+  background: var(--c-white);
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  gap: clamp(24px, 4vw, 48px);
+  align-items: center;
+}
+
+.cs-mobile-copy {
+  display: grid;
+  gap: 16px;
+}
+
+.cs-mobile-phones {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(16px, 2.5vw, 32px);
+}
+
+.cs-phone-figure {
+  margin: 0;
+  display: grid;
+  gap: 10px;
+  justify-items: center;
+}
+
+.cs-phone-figure img {
+  width: min(100%, 240px);
+  height: auto;
+  aspect-ratio: 390 / 844;
+  object-fit: cover;
+  object-position: top center;
+  border: 6px solid var(--c-ink);
+  border-radius: 22px;
+}
+
+.cs-phone-figure figcaption {
+  font: 600 13px/1.3 var(--font);
+  color: var(--c-steel);
+  text-align: center;
+}
+
+/* ---------- Case Study: Bottom Live Link + Next Case Study ---------- */
+.cs-live-bar {
+  padding-top: clamp(48px, 6vw, 84px);
+  padding-bottom: clamp(48px, 6vw, 84px);
+}
+
+.cs-live-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  gap: clamp(24px, 4vw, 48px);
+  align-items: stretch;
+}
+
+.cs-live-col {
+  display: grid;
+  gap: 16px;
+  align-content: start;
+}
+
+.cs-live-actions {
+  padding-top: 8px;
+}
+
+.cs-live-btn {
+  background: var(--c-paper);
+  color: var(--c-ink);
+}
+
+.cs-live-btn:hover {
+  background: var(--c-white);
+}
+
+.cs-next-card {
+  background: var(--c-ink-2);
+  color: var(--c-paper);
+  text-decoration: none;
+  padding: clamp(24px, 3vw, 36px);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 16px;
+  transition: background var(--dur-fast) var(--ease-out);
+}
+
+.cs-next-card:hover {
+  background: #242424;
+}
+
+.cs-next-label {
+  font: 600 13px/1.2 var(--font);
+  color: var(--c-ash);
+}
+
+.cs-next-title {
+  font: var(--fw-heading) clamp(1.375rem, 1.1rem + 0.9vw, 2rem)/1.12 var(--font);
+  color: var(--c-paper);
+}
+
+/* ---------- Responsive (Tablet & Phone recomposition) ---------- */
+@media (max-width: 960px) {
+  .work-index-grid,
+  .work-sec-head,
+  .cs-sec-head,
+  .work-case-card,
+  .work-method-grid,
+  .cs-thesis-grid,
+  .cs-system-grid,
+  .cs-mobile-showcase,
+  .cs-live-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .work-case-card.is-flipped .work-case-media {
+    order: 0;
+  }
+
+  .cs-meta-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 700px) {
+  .home-kron-wrap {
+    --design-h: calc(100svh - 68px);
+  }
+
+  .cs-ba-notes,
+  .cs-screens-grid,
+  .cs-phase-row,
+  .cs-swatches {
+    grid-template-columns: 1fr;
+  }
+
+  .cs-hero-phone,
+  .work-stage-phone,
+  .work-case-phone {
+    width: 28%;
+    border-width: 4px;
+    border-radius: 12px;
+  }
+
+  .cs-mobile-phones {
+    grid-template-columns: 1fr;
+  }
+
+  .cs-reading-box {
+    height: 440px;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
-  .ref-stage:hover .ref-desk { translate: none; } .ref-stage:hover .ref-phone { translate: none; }
+  .work-case-desk,
+  .work-case-phone,
+  .cs-next-card {
+    transition: none;
+  }
+  .work-case-media:hover .work-case-desk,
+  .work-case-media:hover .work-case-phone {
+    transform: none;
+  }
 }

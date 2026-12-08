@@ -22,7 +22,15 @@ export const pages = {
   },
   "/reference": {
     title: "Reference | ionie",
-    description: "Novi klijenti, brže. Pogledajte radove na koje smo ponosni: pd-aktivnatura.hr i odvis.hr.",
+    description: "Odabrani radovi i studije slučaja: redizajn i CMS za pd-aktivnatura.hr te dvojezični web za odvis.hr.",
+  },
+  "/reference/pd-aktivnatura": {
+    title: "pd-aktivnatura.hr · Studija slučaja | ionie",
+    description: "Kako smo za Planinarsko društvo AktivNatura redizajnirali javni web, izgradili CMS za Word dokumente, zatvorili sigurnosni propust i automatizirali objavu.",
+  },
+  "/reference/odvis": {
+    title: "odvis.hr · Studija slučaja | ionie",
+    description: "Kako smo za Odvjetnički ured Vešligaj i Sliepčević zamijenili Next.js izvoz brzim dvojezičnim Astro sustavom bez kolačića i automatizirali objavu.",
   },
   "/kontakt": {
     title: "Kontakt | ionie",
@@ -52,7 +60,15 @@ export const englishPages = {
   },
   "/reference": {
     title: "Work | ionie",
-    description: "New clients, faster. See projects we are proud of: pd-aktivnatura.hr and odvis.hr.",
+    description: "Selected projects and full case studies: the public redesign and custom CMS for pd-aktivnatura.hr, and the bilingual Astro rebuild for odvis.hr.",
+  },
+  "/reference/pd-aktivnatura": {
+    title: "pd-aktivnatura.hr · Case study | ionie",
+    description: "How we rebuilt the public website and custom Word-paste CMS for AktivNatura Mountaineering Club, closed a live auth hole, and automated cPanel deploys.",
+  },
+  "/reference/odvis": {
+    title: "odvis.hr · Case study | ionie",
+    description: "How we rebuilt the bilingual website for Law Firm Vešligaj and Sliepčević in Astro 7, cutting JavaScript by 99.66% with zero cookies and automated deploys.",
   },
   "/kontakt": {
     title: "Contact | ionie",
