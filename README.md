@@ -65,3 +65,5 @@ The form posts JSON to `/api/kontakt?lang=en`. Fields: `ime`, `email`, `poruka`,
 ## Deploy
 
 Cloudflare Workers through OpenNext. The build command on Cloudflare is `IONIE_CLOUDFLARE_BUILD=1 NEXT_PUBLIC_IONIE_PRODUCTION=true pnpm exec opennextjs-cloudflare build`, then `pnpm exec opennextjs-cloudflare deploy`. Pages are `noindex` unless `NEXT_PUBLIC_IONIE_PRODUCTION=true`.
+
+Preview: `npx -y vercel@latest deploy --scope jurajvesligaj-7481s-projects` builds this folder in the Vercel project `ionie-site`. The address sits behind the Vercel login and carries `noindex`. Never add `--prod`. `.vercelignore` keeps the raw pictures and screenshots out of the upload.
