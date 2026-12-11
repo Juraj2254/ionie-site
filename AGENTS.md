@@ -42,6 +42,7 @@ English only. One brand, written in `brand/brand.json`. Read that file before yo
 | `src/styles/tokens.css` | Brand tokens as CSS variables |
 | `src/styles/base.css` | Reset, type, `.btn`, `.dot`, `.wrap`, header, footer |
 | `src/components/site/` | `Logo`, `Ring`, `SiteHeader`, `SiteFooter` |
+| `src/components/kit/` | Library components that more than one page uses: `NowCard`, `NotchSlider`, `BeforeAfter` |
 | `src/config/site.ts` | Nav, `CALL_HREF` (the booking calendar), `CONTACT_HREF`, `EMAIL` |
 | `src/config/seo.ts` | `pageMetadata()` and the sitemap list |
 | `src/content/work.ts` | The five projects with their colours, sentences and live addresses |
@@ -49,12 +50,12 @@ English only. One brand, written in `brand/brand.json`. Read that file before yo
 
 ## How a page is built
 
-- A page is a folder in `src/app/`. Its parts go in `src/components/<area>/`. Its styles are CSS Modules beside the parts.
+- A page is a folder in `src/app/`. Its parts go in `src/components/<area>/`. Its styles sit beside the parts: a plain stylesheet with one class prefix per area (`hm-`, `wk-`, `svs-`), or CSS Modules.
 - Use the tokens. Do not write a hex value that is in `tokens.css`.
 - Every page starts with `<SiteHeader current="…" />` and ends with `<SiteFooter />`. The main element has `id="content"`.
 - The main action on every page is "Book a call" (`CALL_HREF`, new tab). The second is "Get in touch" (`CONTACT_HREF`).
 - Motion follows scroll or touch, runs on transform and opacity, and stops for `prefers-reduced-motion`.
-- Check every page at 320, 390, 768 and 1440 px: `node scripts/shot.mjs /work shots/work-320.png --width 320 --full`, then open the picture and look.
+- Check every page at 320, 390, 768 and 1440 px: `node scripts/shot.mjs /work shots/work-320.png --width 320 --full`, then open the picture and look. `node scripts/walk.mjs /work shots/work-walk.jpg --width 390` scrolls the page and saves the frames as one sheet.
 
 ## Run
 

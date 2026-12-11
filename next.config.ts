@@ -28,7 +28,9 @@ const nextConfig: NextConfig = {
   partialPrefetching: !isCloudflareBuild,
   turbopack: {
     rules: {
+      // Tailwind reads the plain stylesheets. CSS Modules are left to Next, or their class names come back empty.
       "*.css": {
+        condition: { not: { path: /\.module\.css$/ } },
         loaders: ["@tailwindcss/turbopack"],
         as: "*.css",
       },

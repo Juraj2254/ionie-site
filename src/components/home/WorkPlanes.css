@@ -1,0 +1,205 @@
+.hm-work-section {
+  position: relative;
+  background: var(--ink);
+  color: var(--paper);
+  padding-block: clamp(80px, 10vw, 152px);
+}
+
+.hm-work-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px 32px;
+  margin-bottom: clamp(40px, 6vw, 72px);
+}
+
+.hm-work-heading {
+  font-size: var(--step-4);
+  line-height: 0.96;
+  max-width: 14ch;
+  color: var(--paper);
+}
+
+.hm-work-allLink {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--tap);
+  font-weight: 600;
+  font-size: var(--step-1);
+  color: var(--mint);
+}
+
+.hm-work-stack {
+  display: grid;
+  gap: clamp(24px, 3.6vw, 40px);
+}
+
+.hm-work-plane {
+  position: sticky;
+  top: calc(var(--header-h) + 16px + var(--idx, 0) * 14px);
+  --buried: 0;
+  transform-origin: 50% 0%;
+  transform:
+    translate3d(0, calc(var(--buried) * -10px), 0)
+    scale(calc(1 - var(--buried) * 0.05));
+  filter: brightness(calc(1 - var(--buried) * 0.28));
+  will-change: transform, filter;
+}
+
+.hm-work-inner {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+  gap: clamp(24px, 4vw, 56px);
+  align-items: center;
+  padding: clamp(24px, 4vw, 52px);
+  border-radius: var(--radius-l);
+  background: var(--p-ground);
+  color: var(--p-ink);
+  border: 1px solid color-mix(in srgb, var(--p-ink) 16%, transparent);
+  box-shadow: 0 24px 64px rgb(0 0 0 / 0.42);
+}
+
+.hm-work-copy {
+  display: grid;
+  align-content: start;
+  gap: clamp(12px, 1.8vw, 18px);
+}
+
+.hm-work-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 14px;
+  font-size: var(--step--1);
+}
+
+.hm-work-kind {
+  display: inline-flex;
+  align-items: center;
+  padding: 5px 12px;
+  border-radius: var(--pill);
+  font-weight: 600;
+  color: var(--p-ink);
+  background: color-mix(in srgb, var(--p-ink) 12%, transparent);
+  border: 1px solid color-mix(in srgb, var(--p-ink) 26%, transparent);
+}
+
+.hm-work-trade {
+  color: color-mix(in srgb, var(--p-ink) 78%, transparent);
+  font-weight: 500;
+}
+
+.hm-work-name {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: clamp(2rem, 1.3rem + 3vw, 3.6rem);
+  line-height: 0.94;
+  letter-spacing: -0.03em;
+  color: var(--p-ink);
+}
+
+.hm-work-sentence {
+  font-size: clamp(1.02rem, 0.96rem + 0.35vw, 1.25rem);
+  line-height: 1.44;
+  color: var(--p-ink);
+  max-width: 36ch;
+}
+
+.hm-work-tool {
+  font-size: var(--step--1);
+  line-height: 1.45;
+  color: color-mix(in srgb, var(--p-ink) 78%, transparent);
+  max-width: 38ch;
+}
+
+.hm-work-openBtn {
+  justify-self: start;
+  margin-top: 6px;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: var(--tap);
+  padding: 10px 22px;
+  border-radius: var(--pill);
+  background: var(--p-ink);
+  color: var(--p-ground);
+  font-weight: 600;
+  font-size: var(--step-0);
+  text-decoration: none;
+  transition: transform 0.22s var(--ease), opacity 0.2s;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.hm-work-openBtn:active {
+  transform: scale(0.97);
+}
+
+@media (hover: hover) {
+  .hm-work-openBtn:hover {
+    transform: translateY(-2px);
+  }
+}
+
+.hm-work-mediaLink {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  border-radius: calc(var(--radius-l) - 10px);
+  overflow: hidden;
+  background: color-mix(in srgb, var(--p-ink) 8%, transparent);
+  box-shadow: 0 18px 44px rgb(0 0 0 / 0.32);
+}
+
+.hm-work-mediaImg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center top;
+  transition: transform 0.45s var(--ease);
+}
+
+@media (hover: hover) {
+  .hm-work-mediaLink:hover .hm-work-mediaImg {
+    transform: scale(1.03);
+  }
+}
+
+.hm-work-fallback {
+  aspect-ratio: 16 / 10;
+  display: grid;
+  place-items: center;
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: var(--step-3);
+  color: var(--p-ink);
+}
+
+@media (max-width: 860px) {
+  .hm-work-plane {
+    top: calc(var(--header-h) + 8px + var(--idx, 0) * 10px);
+  }
+
+  .hm-work-inner {
+    grid-template-columns: 1fr;
+    padding: 22px;
+    gap: 20px;
+  }
+
+  .hm-work-mediaLink {
+    order: -1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hm-work-plane {
+    position: static;
+    transform: none;
+    filter: none;
+  }
+
+  .hm-work-mediaImg {
+    transition: none;
+  }
+}

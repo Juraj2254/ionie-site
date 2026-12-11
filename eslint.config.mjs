@@ -6,22 +6,23 @@ const eslintConfig = defineConfig([
   ...nextVitals,
   ...nextTs,
   {
-    // Faithful port of a static design: plain <img> with explicit width/height (pre-sized
-    // webp/svg files, no optimizer) and plain <a> so every navigation is a full page load
-    // that keeps motion.js's View Transitions. See build-notes.md.
+    // Plain <img> with explicit width and height (pre-sized WebP and SVG files, no optimizer),
+    // and plain <a>, so every navigation is a full page load.
     rules: {
       "@next/next/no-img-element": "off",
       "@next/next/no-html-link-for-pages": "off",
     },
   },
   {
-    // Vendored Construct Design components use ref-sync patterns for requestAnimationFrame physics loops.
-    files: ["src/components/design/**/*.tsx"],
+    // Construct Design components keep their hand-tuned physics: refs synced in render for requestAnimationFrame loops.
+    // kit/ holds the shared ones. The others are copies adapted for one page.
+    files: ["src/components/kit/**/*.tsx", "src/components/**/{TabsGlide,NotchSlider,WorkRows}.tsx"],
     rules: {
       "react-hooks/refs": "off",
       "react-hooks/purity": "off",
       "react-hooks/exhaustive-deps": "off",
       "react-hooks/set-state-in-effect": "off",
+      "@typescript-eslint/no-unused-vars": "off",
     },
   },
   // Override default ignores of eslint-config-next.

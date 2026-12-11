@@ -1,15 +1,25 @@
+import { HeadroomCase } from "@/components/cases/headroom/HeadroomCase";
 import { SiteFooter } from "@/components/site/footer";
 import { SiteHeader } from "@/components/site/header";
 import { pageMetadata } from "@/config/seo";
+import { nextProject, project } from "@/content/work";
 
-export const metadata = pageMetadata({ path: "/work/headroom", title: "headroom" });
+const headroom = project("headroom");
+const next = nextProject("headroom");
 
-export default function Page() {
+export const metadata = pageMetadata({
+  path: "/work/headroom",
+  title: "Headroom, concept project",
+  description:
+    "Concept project for an Oakland electrical firm that meters a panel for seven days and shows spare amps before quoting an upgrade.",
+});
+
+export default function HeadroomPage() {
   return (
     <>
-      <SiteHeader current="/work" />
-      <main id="content" className="wrap section">
-        <h1>headroom</h1>
+      <SiteHeader current="/work" tone="ink" />
+      <main id="content">
+        <HeadroomCase project={headroom} next={next} />
       </main>
       <SiteFooter />
     </>

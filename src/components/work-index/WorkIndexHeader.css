@@ -1,0 +1,30 @@
+.wkh-opener {
+  background: var(--ink);
+  color: var(--paper);
+  padding-block: clamp(28px, 4vw, 52px) clamp(24px, 3vw, 40px);
+  padding-inline: var(--gutter);
+  border-bottom: 1px solid var(--paper-14);
+}
+
+.wkh-opener-in {
+  width: min(var(--wrap), 100%);
+  margin-inline: auto;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px 36px;
+}
+
+.wkh-opener h1 {
+  font-size: clamp(2.4rem, 1.4rem + 4.4vw, 4.6rem);
+  line-height: 0.92;
+  color: var(--paper);
+}
+
+.wkh-opener-lead {
+  font-size: var(--step-1);
+  line-height: 1.45;
+  max-width: 38ch;
+  color: var(--paper-70);
+}

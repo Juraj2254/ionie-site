@@ -1,31 +1,67 @@
 # ionie-site
 
-ionie.io. Next.js 16 (App Router, TypeScript), a faithful port of the frozen Swarm Studio design
-(owner-2 @ `2889dbf`). Tailwind v4 stays in the toolchain without preflight; the design ships its own CSS.
+ionie.io, version 3. English only. Next.js 16 (App Router, TypeScript).
 
-Status: **feature branch** (`feat/scaffold`). Never merge to `main` or deploy to production without
-Juraj's explicit go-live OK.
+Status: branch `v3/rebrand`. Nothing goes to `main` or to production without the owner's yes. `main` deploys to ionie.io through Cloudflare Workers Builds.
 
-```bash
+Read `AGENTS.md` first. It holds the brand in six lines, the rules that do not bend and the map of the folders.
+
+## Run
+
+```
 pnpm install
-pnpm dev          # http://localhost:3000
-pnpm lint
+pnpm exec next dev --port 3090
 pnpm typecheck
 pnpm build && pnpm start
-pnpm test:nav     # nav.ts drives header, phone panel and footer (AC-28/29)
 ```
 
-- Pages: `src/app/{page,usluge,reference,kontakt,privatnost}`. Markup and strings are verbatim from the
-  design (converted to JSX); change copy only with the design/copy owners.
-- CSS: `src/styles/design/` (`site.css` holds the brand tokens and shared system; one file per page).
-  The only edit is the font `src` (woff2 built from the same Mona Sans variable TTF).
-- Scripts: `public/assets/motion.js` (all pages, via `next/script`), `public/assets/form.js` (home,
-  /kontakt), plus `public/{reference,kontakt,privatnost}/*.js`. The `html.js` reveal gate is an inline
-  script in `<head>` (`src/app/layout.tsx`).
-- Nav: one config, `src/config/nav.ts`, drives the header bar, the full-screen phone panel and the footer.
-- Head tags, sitemap, robots: `src/config/seo.ts`, `src/app/sitemap.ts`, `src/app/robots.ts`.
-  Everything is `noindex, nofollow` unless `VERCEL_ENV=production`.
-- Contact form: design markup + `form.js` -> `POST /api/kontakt` (FormData or JSON; `consent` -> `privola`;
-  honeypot `web_stranica`; fill time `elapsedMs` >= 3 s) -> Brevo transactional e-mail (`src/lib/brevo.ts`).
-  Env vars in `.env.example`; without them the endpoint answers 503 and the form shows its error state.
-- Old static URLs redirect: `/privatnost.html`, `/index.html`, `/*/index.html`, and trailing slashes.
+## Pages
+
+| Address | What it is |
+| --- | --- |
+| `/` | One scroll that ends in a phone ringing |
+| `/work` | The five projects |
+| `/work/fallow`, `/work/halfhour`, `/work/headroom` | Concept projects. Each site is live at `<slug>.ionie.io` |
+| `/work/pd-aktivnatura`, `/work/odvis` | Client work |
+| `/services` | What a business gets |
+| `/contact` | Book a call, or the form |
+| `/privacy` | Privacy notice |
+
+The old Croatian pages and the `/en` tree redirect to these. The list is in `next.config.ts`.
+
+## Brand
+
+`brand/brand.json` is the source. `src/styles/tokens.css` carries it into the site.
+
+| Path | What it holds |
+| --- | --- |
+| `brand/logo/`, `brand/build_logo.py` | Logo files and the script that draws them |
+| `brand/fonts/` | Geomini and Golos Text |
+| `brand/imagery/raw/`, `brand/imagery/prompts.md` | The miniature pictures and the prompts that made them |
+| `brand/imagery/export.mjs` | Writes the WebP files and `layers.json` to `public/img/home/` |
+
+## Look at a page
+
+```
+node scripts/shot.mjs /work shots/work-390.png --width 390 --full
+```
+
+It saves a screenshot and reports sideways scroll, console errors and text under 12 px. Flags: `--scroll 0.5`, `--reduced`, `--height`, `--wait`. `SITE_URL=https://…` points it at another site.
+
+```
+node scripts/walk.mjs /work shots/work-walk.jpg --width 390 --stops 12 --cols 6
+```
+
+It scrolls the page top to bottom and saves the frames as one sheet. Use it for pages that move on scroll. `--reduced` shows the page with motion turned off.
+
+## Styles
+
+A plain stylesheet beside each component, with one class prefix per area (`hm-`, `wk-`, `svs-`), or CSS Modules. Library components that more than one page uses live in `src/components/kit/`. `next.config.ts` keeps `*.module.css` out of the Tailwind loader. Without that, module class names come back empty.
+
+## Contact form
+
+The form posts JSON to `/api/kontakt?lang=en`. Fields: `ime`, `email`, `poruka`, `privola`, the honeypot `web_stranica` and `elapsedMs`. The endpoint sends through Brevo (`src/lib/brevo.ts`). Variables are listed in `.env.example`. Without them the endpoint answers 503.
+
+## Deploy
+
+Cloudflare Workers through OpenNext. The build command on Cloudflare is `IONIE_CLOUDFLARE_BUILD=1 NEXT_PUBLIC_IONIE_PRODUCTION=true pnpm exec opennextjs-cloudflare build`, then `pnpm exec opennextjs-cloudflare deploy`. Pages are `noindex` unless `NEXT_PUBLIC_IONIE_PRODUCTION=true`.

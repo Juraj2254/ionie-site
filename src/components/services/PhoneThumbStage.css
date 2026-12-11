@@ -1,0 +1,159 @@
+.svp-section {
+  position: relative;
+  isolation: isolate;
+  overflow: clip;
+  min-height: clamp(640px, 86svh, 900px);
+  display: grid;
+  align-items: center;
+  background: var(--pine);
+  color: var(--paper);
+}
+
+.svp-diorama {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  display: grid;
+  place-items: center;
+  container-type: size;
+}
+
+.svp-frame169 {
+  position: relative;
+  width: max(106cqw, calc(106cqh * 16 / 9));
+  aspect-ratio: 16 / 9;
+  flex: none;
+}
+
+.svp-plane {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  will-change: transform;
+}
+
+.svp-plane > img {
+  width: 100%;
+  height: 100%;
+  object-fit: fill;
+  pointer-events: none;
+}
+
+.svp-scene { z-index: 0; }
+.svp-mid { z-index: 1; }
+.svp-near { z-index: 2; pointer-events: none; }
+
+/* Exact pixel bounding box measured from s5-mid.webp (2560x1440) inside the locked 16:9 frame */
+.svp-phoneOverlay {
+  position: absolute;
+  left: 58.35%;
+  top: 22.35%;
+  width: 12.95%;
+  height: 48.55%;
+  border-radius: 14% / 5%;
+  overflow: hidden;
+  background: var(--ink);
+  box-shadow: inset 0 0 0 1px var(--paper-14);
+}
+
+.svp-inner {
+  position: relative;
+  z-index: 3;
+  padding-block: clamp(56px, 8vw, 110px);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  align-items: center;
+  gap: 32px;
+}
+
+.svp-copy {
+  display: grid;
+  gap: 20px;
+  max-width: 48ch;
+  padding: clamp(20px, 3vw, 32px);
+  border-radius: var(--radius-l);
+  background: color-mix(in srgb, var(--ink) 74%, transparent);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid var(--paper-14);
+}
+
+.svp-heading { max-width: 14ch; color: var(--paper); }
+.svp-text { color: var(--paper); opacity: 0.92; }
+.svp-scrubber { display: grid; gap: 8px; max-width: 320px; }
+.svp-scrubLabel { font-size: var(--step--1); font-weight: 500; color: var(--mint); }
+.svp-range { width: 100%; min-height: var(--tap); accent-color: var(--answer); cursor: pointer; }
+.svp-links { display: flex; flex-wrap: wrap; gap: 14px 24px; font-size: var(--step--1); font-weight: 500; }
+
+.svp-screenUi {
+  height: 100%;
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  background: var(--ink);
+  color: var(--paper);
+  font-family: var(--font-text);
+}
+
+.svp-screenTop {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 12px 8px;
+  border-bottom: 1px solid var(--paper-14);
+}
+
+.svp-screenBrand { font-family: var(--font-display); font-weight: 800; font-size: 13px; letter-spacing: -0.02em; }
+.svp-screenDot { width: 8px; height: 8px; border-radius: 50%; background: var(--answer); }
+.svp-screenViewport { position: relative; overflow: hidden; padding: 10px; }
+.svp-screenTrack { display: grid; gap: 10px; will-change: transform; transition: transform 0.16s var(--ease); }
+
+.svp-screenCard { display: grid; gap: 4px; padding: 10px; border-radius: 12px; background: var(--paper-14); }
+.svp-screenCard strong { font-family: var(--font-display); font-weight: 800; font-size: 12px; line-height: 1.15; color: var(--paper); }
+.svp-screenCard span { font-size: 12px; line-height: 1.3; color: var(--paper-70); }
+
+.svp-thumbZone {
+  padding: 10px;
+  background: color-mix(in srgb, var(--pine) 70%, var(--ink));
+  border-top: 1px solid var(--paper-14);
+}
+
+.svp-thumbBtn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+  min-height: var(--tap);
+  padding: 8px 12px;
+  border-radius: var(--pill);
+  background: var(--answer);
+  color: var(--ink);
+  font-size: 13px;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.svp-mobilePhone { display: none; }
+
+@media (max-width: 1120px) {
+  .svp-mid { display: none; }
+  .svp-near { opacity: 0.45; }
+  .svp-inner { grid-template-columns: 1fr; justify-items: center; }
+  .svp-copy { max-width: 100%; width: 100%; }
+  .svp-mobilePhone {
+    display: block;
+    width: min(290px, 100%);
+    height: 430px;
+    border-radius: var(--radius-l);
+    overflow: hidden;
+    border: 4px solid var(--ink);
+    box-shadow: var(--shadow-soft);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .svp-plane,
+  .svp-screenTrack { transform: none !important; transition: none !important; }
+}

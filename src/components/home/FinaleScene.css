@@ -1,0 +1,353 @@
+.hm-fin-track {
+  position: relative;
+  height: 150svh;
+  background: var(--pine);
+  color: var(--paper);
+  --p: 0.5;
+  --px: 0;
+  --py: 0;
+}
+
+.hm-fin-stage {
+  position: sticky;
+  top: 0;
+  height: 100svh;
+  width: 100%;
+  overflow: clip;
+  isolation: isolate;
+  background: var(--pine);
+}
+
+.hm-fin-frame {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: max(100%, calc(100svh * 16 / 9));
+  height: max(100svh, calc(100vw * 9 / 16));
+  transform: translate(-50%, -50%);
+}
+
+.hm-fin-plane {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  will-change: transform;
+}
+
+.hm-fin-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+
+.hm-fin-scene {
+  z-index: 1;
+  transform:
+    translate3d(calc(var(--px) * -6px), calc((var(--p) - 0.5) * -2% + var(--py) * -4px), 0)
+    scale(calc(1.04 + var(--p) * 0.08));
+}
+
+.hm-fin-mid {
+  z-index: 2;
+  transform:
+    translate3d(calc(var(--px) * 10px), calc((0.5 - var(--p)) * 4% + var(--py) * 6px), 0)
+    scale(calc(1.02 + var(--p) * 0.08));
+}
+
+.hm-fin-near {
+  z-index: 3;
+  transform:
+    translate3d(calc(var(--px) * 24px), calc((0.5 - var(--p)) * 9% + var(--py) * 12px), 0)
+    scale(calc(1.06 + var(--p) * 0.16));
+}
+
+/* Incoming call screen bolted inside s5-mid's measured phone bezel (58.01%..71.60%, 21.67%..71.60%) */
+.hm-fin-screen {
+  position: absolute;
+  left: 58.38%;
+  top: 22.3%;
+  width: 12.92%;
+  height: 48.6%;
+  border-radius: 15% / 6.5%;
+  pointer-events: auto;
+  overflow: hidden;
+  container-type: inline-size;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  padding: clamp(18px, 3svh, 30px) clamp(10px, 1vw, 18px);
+  text-align: center;
+  color: var(--paper);
+  background:
+    radial-gradient(circle at 50% 76%, rgb(31 214 95 / 0.28) 0%, transparent 56%),
+    linear-gradient(180deg, #06180a 0%, var(--ink) 100%);
+  box-shadow: inset 0 0 0 1px rgb(188 255 197 / 0.14);
+}
+
+.hm-fin-screenTop {
+  font-size: clamp(12px, 6.8cqi, 14px);
+  font-weight: 500;
+  color: var(--mint);
+  letter-spacing: 0.01em;
+}
+
+.hm-fin-caller {
+  display: grid;
+  justify-items: center;
+  gap: 10px;
+}
+
+.hm-fin-ringWrap {
+  position: relative;
+  width: clamp(46px, 34cqi, 68px);
+  aspect-ratio: 1;
+  display: grid;
+  place-items: center;
+}
+
+.hm-fin-ringPulse {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  border: 2px solid var(--answer);
+  opacity: 0;
+  animation: hmFinCallRing 2.2s var(--ease) infinite;
+}
+
+.hm-fin-callerRing {
+  width: 100%;
+  height: 100%;
+  color: var(--paper);
+}
+
+.hm-fin-callerName {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: clamp(13px, 10cqi, 20px);
+  line-height: 1.04;
+  letter-spacing: -0.025em;
+  color: var(--paper);
+  max-width: 11ch;
+  text-wrap: balance;
+}
+
+.hm-fin-screenActions {
+  display: grid;
+  justify-items: center;
+  gap: 7px;
+}
+
+.hm-fin-answerBtn {
+  position: relative;
+  width: clamp(48px, 30cqi, 62px);
+  height: clamp(48px, 30cqi, 62px);
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: var(--answer);
+  color: var(--ink);
+  text-decoration: none;
+  box-shadow: 0 0 0 0 rgb(31 214 95 / 0.55);
+  animation: hmFinAnswerPulse 2s var(--ease) infinite;
+  transition: transform 0.2s var(--ease);
+  -webkit-tap-highlight-color: transparent;
+}
+
+.hm-fin-answerBtn:active {
+  transform: scale(0.94);
+}
+
+@media (hover: hover) {
+  .hm-fin-answerBtn:hover {
+    transform: scale(1.06);
+  }
+}
+
+.hm-fin-phoneIcon {
+  width: 44%;
+  height: 44%;
+}
+
+.hm-fin-answerLabel {
+  font-size: clamp(12px, 6.8cqi, 13px);
+  font-weight: 600;
+  color: var(--mint);
+}
+
+@keyframes hmFinCallRing {
+  0% {
+    transform: scale(0.86);
+    opacity: 0.7;
+  }
+  75%, 100% {
+    transform: scale(1.48);
+    opacity: 0;
+  }
+}
+
+@keyframes hmFinAnswerPulse {
+  0% {
+    box-shadow: 0 0 0 0 rgb(31 214 95 / 0.58);
+  }
+  70%, 100% {
+    box-shadow: 0 0 0 16px rgb(31 214 95 / 0);
+  }
+}
+
+.hm-fin-copyWrap {
+  position: relative;
+  z-index: 4;
+  height: 100%;
+  display: grid;
+  align-items: center;
+  pointer-events: none;
+}
+
+.hm-fin-copyPocket {
+  position: relative;
+  max-width: min(500px, 46%);
+  display: grid;
+  gap: clamp(16px, 2.2svh, 24px);
+  pointer-events: auto;
+}
+
+.hm-fin-copyPocket::before {
+  content: "";
+  position: absolute;
+  inset: -44% -36%;
+  z-index: -1;
+  pointer-events: none;
+  background: radial-gradient(
+    closest-side,
+    rgb(0 72 25 / 0.68) 0%,
+    rgb(0 72 25 / 0.34) 55%,
+    transparent 100%
+  );
+}
+
+.hm-fin-heading {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: clamp(2.4rem, 1.3rem + 4.4vw, 5.2rem);
+  line-height: 0.93;
+  letter-spacing: -0.035em;
+  color: var(--paper);
+  max-width: 10ch;
+}
+
+.hm-fin-lead {
+  font-size: clamp(1.02rem, 0.96rem + 0.4vw, 1.28rem);
+  line-height: 1.45;
+  color: var(--paper);
+  max-width: 34ch;
+}
+
+.hm-fin-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  padding-top: 4px;
+}
+
+.hm-fin-touchBtn {
+  color: var(--paper);
+}
+
+@media (max-width: 860px) {
+  .hm-fin-track {
+    height: 128svh;
+  }
+
+  /* Cover full 100%+ viewport height so zero background seam ever appears, panned to center the phone */
+  .hm-fin-frame {
+    left: 50%;
+    top: 50%;
+    width: max(160%, calc(108svh * 16 / 9));
+    height: max(108svh, calc(160vw * 9 / 16));
+    transform: translate(-64.8%, -50%);
+  }
+
+  .hm-fin-mid {
+    transform:
+      translate3d(0, calc(18% + (0.5 - var(--p)) * 3%), 0)
+      scale(calc(0.84 + var(--p) * 0.04));
+  }
+
+  .hm-fin-copyWrap {
+    align-items: start;
+    padding-top: clamp(66px, 8.2svh, 84px);
+  }
+
+  .hm-fin-copyPocket {
+    max-width: 100%;
+    gap: 10px;
+    text-align: center;
+    justify-items: center;
+  }
+
+  .hm-fin-heading {
+    font-size: clamp(1.9rem, 8.4vw, 2.9rem);
+    max-width: 14ch;
+  }
+
+  .hm-fin-lead {
+    font-size: 0.95rem;
+    max-width: 32ch;
+  }
+
+  .hm-fin-actions {
+    justify-content: center;
+    gap: 10px;
+    padding-top: 2px;
+  }
+
+  .hm-fin-actions .btn--big {
+    min-height: var(--tap);
+    padding: 10px 18px;
+    font-size: var(--step-0);
+  }
+
+  .hm-fin-screen {
+    padding: 16px 10px 14px;
+  }
+
+  .hm-fin-near {
+    opacity: 0.48;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hm-fin-track {
+    height: 100svh;
+  }
+
+  .hm-fin-stage {
+    position: relative;
+  }
+
+  .hm-fin-scene {
+    transform: scale(1.05);
+  }
+
+  .hm-fin-mid {
+    transform: scale(1.04);
+  }
+
+  .hm-fin-near {
+    transform: scale(1.06);
+  }
+
+  .hm-fin-ringPulse,
+  .hm-fin-answerBtn {
+    animation: none;
+  }
+}
+
+@media (max-width: 860px) and (prefers-reduced-motion: reduce) {
+  .hm-fin-mid {
+    transform: translate3d(0, 18%, 0) scale(0.86);
+  }
+}

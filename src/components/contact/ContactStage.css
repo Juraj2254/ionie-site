@@ -1,0 +1,140 @@
+.cnt-stage {
+  position: relative;
+  isolation: isolate;
+  overflow: clip;
+  min-height: calc(100svh - var(--header-h));
+  display: grid;
+  align-items: center;
+  padding-block: clamp(44px, 7vw, 108px);
+  background: var(--gradient-ring-light);
+  color: var(--paper);
+}
+
+.cnt-stage::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background-image: var(--grain);
+  opacity: 0.3;
+}
+
+.cnt-backdrop { position: absolute; inset: 0; z-index: 0; pointer-events: none; overflow: hidden; }
+.cnt-sceneImg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0.24; mix-blend-mode: luminosity; }
+.cnt-nearPlane { position: absolute; inset: -4%; width: 108%; height: 108%; opacity: 0.36; will-change: transform; }
+.cnt-nearPlane img { width: 100%; height: 100%; object-fit: cover; }
+
+.cnt-grid {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr);
+  gap: clamp(32px, 5vw, 76px);
+  align-items: center;
+}
+
+.cnt-callSide { display: grid; gap: clamp(20px, 3vw, 32px); align-content: start; }
+.cnt-ringWrap { width: clamp(88px, 9vw, 128px); aspect-ratio: 1; color: var(--paper); will-change: transform; }
+.cnt-ringSvg { width: 100%; height: 100%; }
+.cnt-callCopy { display: grid; gap: 14px; }
+.cnt-heading { max-width: 12ch; font-size: clamp(2.6rem, 1.6rem + 3.4vw, 4.6rem); color: var(--paper); }
+.cnt-lead { color: var(--paper); opacity: 0.9; max-width: 34ch; }
+.cnt-callActions { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 24px; }
+.cnt-mailLink { color: var(--paper); font-weight: 600; min-height: var(--tap); display: inline-flex; align-items: center; }
+
+.cnt-formSide {
+  padding: clamp(24px, 3.6vw, 44px);
+  border-radius: var(--radius-l);
+  background: color-mix(in srgb, var(--ink) 84%, var(--pine));
+  border: 1px solid var(--paper-14);
+  box-shadow: var(--shadow-soft);
+}
+
+.cnt-form { display: grid; gap: 18px; }
+.cnt-formTitle { font-size: var(--step-3); color: var(--paper); }
+.cnt-field { display: grid; gap: 8px; }
+
+.cnt-labelRow { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 6px 12px; }
+.cnt-labelRow label { font-size: var(--step--1); font-weight: 600; color: var(--paper); }
+.cnt-fieldErr { font-size: var(--step--1); font-weight: 600; color: var(--mint); }
+
+.cnt-input {
+  width: 100%;
+  min-height: 48px;
+  padding: 12px 16px;
+  border-radius: var(--radius);
+  border: 1.5px solid var(--paper-14);
+  background: color-mix(in srgb, var(--ink) 72%, var(--pine));
+  color: var(--paper);
+  font-size: 1rem;
+  line-height: 1.4;
+  transition: border-color 0.2s var(--ease), background-color 0.2s var(--ease);
+}
+
+.cnt-input:focus {
+  border-color: var(--answer);
+  background: var(--ink);
+  outline: none;
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--answer) 35%, transparent);
+}
+
+.cnt-input[aria-invalid="true"] { border-color: var(--mint); }
+.cnt-textarea { min-height: 124px; resize: vertical; }
+
+.cnt-honeypot {
+  position: absolute;
+  left: -9999px;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.cnt-consentBlock { display: grid; gap: 10px; }
+
+.cnt-checkRow {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  min-height: var(--tap);
+  padding-top: 4px;
+  cursor: pointer;
+  font-size: var(--step-0);
+  line-height: 1.4;
+  color: var(--paper);
+}
+
+.cnt-checkRow a { color: var(--mint); }
+.cnt-checkbox { width: 22px; height: 22px; margin-top: 2px; flex: none; accent-color: var(--answer); cursor: pointer; }
+.cnt-notice { font-size: var(--step--1); line-height: 1.45; color: var(--paper-70); }
+.cnt-notice a { color: var(--mint); }
+
+.cnt-errorBanner {
+  padding: 14px 16px;
+  border-radius: var(--radius);
+  background: color-mix(in srgb, var(--pine) 80%, var(--ink));
+  border: 1.5px solid var(--mint);
+  color: var(--paper);
+  font-size: var(--step--1);
+  line-height: 1.45;
+}
+
+.cnt-errorBanner a { color: var(--mint); font-weight: 600; }
+.cnt-submit { width: 100%; }
+.cnt-submit:disabled { opacity: 0.7; cursor: progress; }
+
+.cnt-sentBox { display: grid; justify-items: start; gap: 16px; padding-block: 16px; }
+.cnt-sentDot { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; background: var(--answer); color: var(--ink); }
+.cnt-sentBox p { color: var(--paper-70); max-width: 38ch; }
+
+@media (max-width: 860px) {
+  .cnt-grid { grid-template-columns: 1fr; }
+  .cnt-nearPlane { opacity: 0.2; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cnt-nearPlane,
+  .cnt-ringWrap { transform: none !important; }
+}

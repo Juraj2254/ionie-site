@@ -1,0 +1,209 @@
+.hm-cover-track {
+  position: relative;
+  height: 165svh;
+  background: var(--paper);
+  --p: 0;
+  --px: 0;
+  --py: 0;
+}
+
+.hm-cover-stage {
+  position: sticky;
+  top: 0;
+  height: 100svh;
+  width: 100%;
+  overflow: clip;
+  isolation: isolate;
+  background: var(--gradient-daylight);
+}
+
+/* Shared 16:9 cover-sized overscan container so all 3 image planes stay locked */
+.hm-cover-frame {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: max(100%, calc(100svh * 16 / 9));
+  height: max(100svh, calc(100vw * 9 / 16));
+  transform: translate(-50%, -50%);
+}
+
+.hm-cover-plane {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  will-change: transform;
+}
+
+.hm-cover-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+
+/* Far plane: subtle forward push */
+.hm-cover-scene {
+  z-index: 1;
+  transform:
+    translate3d(calc(var(--px) * -8px), calc(var(--p) * -2.2% + var(--py) * -5px), 0)
+    scale(calc(1.05 + var(--p) * 0.09));
+}
+
+/* Sandwiched headline: sits in Z-depth between s1-scene (1) and s1-mid (3) */
+.hm-cover-titleLayer {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: min(100vw, 1360px);
+  height: 100svh;
+  transform:
+    translate(-50%, -50%)
+    translate3d(calc(var(--px) * -4px), calc(var(--p) * -14svh + var(--py) * -3px), 0)
+    scale(calc(1 - var(--p) * 0.05));
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  padding: clamp(92px, 19.5svh, 196px) var(--gutter) 0;
+  text-align: center;
+  opacity: calc(1 - var(--p) * 0.55);
+  will-change: transform, opacity;
+  pointer-events: none;
+}
+
+.hm-cover-headline {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: clamp(2.65rem, min(9.4vw, 15.6svh), 9.4rem);
+  line-height: 0.87;
+  letter-spacing: -0.035em;
+  color: var(--ink);
+  max-width: 12.2ch;
+  text-wrap: balance;
+}
+
+/* Mid plane: three businesses stand in front of the lower stroke of the letters */
+.hm-cover-mid {
+  z-index: 3;
+  transform:
+    translate3d(calc(var(--px) * 14px), calc(3.5% + var(--p) * 7% + var(--py) * 8px), 0)
+    scale(calc(1.04 + var(--p) * 0.2));
+}
+
+/* Near plane: foreground streetlamp and shrubs sweep past fastest */
+.hm-cover-near {
+  z-index: 4;
+  /* the tree fades out under the header, so the logo stays on clear sky */
+  -webkit-mask-image: linear-gradient(to bottom, transparent 7%, #000 26%);
+  mask-image: linear-gradient(to bottom, transparent 7%, #000 26%);
+  transform:
+    translate3d(calc(var(--px) * 28px), calc(var(--p) * 11% + var(--py) * 14px), 0)
+    scale(calc(1.06 + var(--p) * 0.34));
+}
+
+/* First-screen plain descriptor anchored cleanly in the calm mint floor */
+.hm-cover-actionBar {
+  position: absolute;
+  left: 50%;
+  bottom: clamp(16px, 2.8svh, 30px);
+  transform: translate3d(-50%, calc(var(--p) * 24px), 0);
+  opacity: calc(1 - var(--p) * 1.4);
+  z-index: 5;
+  width: min(560px, 100% - 2 * var(--gutter));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  pointer-events: none;
+}
+
+.hm-cover-sub {
+  font-size: clamp(0.95rem, 0.9rem + 0.28vw, 1.125rem);
+  font-weight: 500;
+  line-height: 1.38;
+  color: var(--ink);
+  max-width: 44ch;
+}
+
+@media (max-width: 768px) {
+  .hm-cover-track {
+    height: 142svh;
+  }
+
+  .hm-cover-titleLayer {
+    padding-top: clamp(84px, 14.5svh, 128px);
+  }
+
+  .hm-cover-headline {
+    font-size: clamp(2.5rem, min(12vw, 10.6svh), 4.6rem);
+    max-width: 11ch;
+  }
+
+  .hm-cover-mid {
+    transform:
+      translate3d(0, calc(2% + var(--p) * 5%), 0)
+      scale(calc(1.03 + var(--p) * 0.12));
+  }
+
+  .hm-cover-near {
+    transform:
+      translate3d(0, calc(var(--p) * 7%), 0)
+      scale(calc(1.04 + var(--p) * 0.18));
+  }
+
+  /* On portrait phones, place the descriptor in the calm open mint sky between headline and van */
+  .hm-cover-actionBar {
+    bottom: auto;
+    top: clamp(248px, 41svh, 355px);
+    width: min(320px, 100% - 2 * var(--gutter));
+  }
+
+  .hm-cover-sub {
+    font-size: 0.96rem;
+    max-width: 28ch;
+  }
+}
+
+@media (max-width: 420px) {
+  .hm-cover-headline {
+    font-size: clamp(2.25rem, 11.8vw, 3.2rem);
+  }
+
+  .hm-cover-actionBar {
+    top: clamp(228px, 39svh, 320px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hm-cover-track {
+    height: 100svh;
+  }
+
+  .hm-cover-stage {
+    position: relative;
+  }
+
+  .hm-cover-scene {
+    transform: scale(1.05);
+  }
+
+  .hm-cover-titleLayer {
+    transform: translate(-50%, -50%);
+    opacity: 1;
+  }
+
+  .hm-cover-mid {
+    transform: translate3d(0, 3.5%, 0) scale(1.04);
+  }
+
+  .hm-cover-near {
+    transform: scale(1.06);
+  }
+
+  .hm-cover-actionBar {
+    transform: translateX(-50%);
+    opacity: 1;
+  }
+}

@@ -1,15 +1,25 @@
+import { FallowCase } from "@/components/cases/fallow/FallowCase";
 import { SiteFooter } from "@/components/site/footer";
 import { SiteHeader } from "@/components/site/header";
 import { pageMetadata } from "@/config/seo";
+import { nextProject, project } from "@/content/work";
 
-export const metadata = pageMetadata({ path: "/work/fallow", title: "fallow" });
+const fallow = project("fallow");
+const next = nextProject("fallow");
 
-export default function Page() {
+export const metadata = pageMetadata({
+  path: "/work/fallow",
+  title: "Fallow, concept project",
+  description:
+    "Concept project for a Dublin garden design firm whose quote writes the weekly upkeep in minutes beside the build.",
+});
+
+export default function FallowPage() {
   return (
     <>
-      <SiteHeader current="/work" />
-      <main id="content" className="wrap section">
-        <h1>fallow</h1>
+      <SiteHeader current="/work" tone="ink" />
+      <main id="content">
+        <FallowCase project={fallow} next={next} />
       </main>
       <SiteFooter />
     </>

@@ -8,6 +8,8 @@ export type Project = {
   place: string;
   /** The one sentence the site is built from. */
   sentence: string;
+  /** The same promise, short enough to letter on a signboard. */
+  sign: string;
   /** The working tool on the site, in plain words. */
   tool: string;
   /** The project's own colours, for its card and its case study. */
@@ -27,6 +29,7 @@ export const PROJECTS: readonly Project[] = [
     trade: "Garden design",
     place: "Dublin",
     sentence: "The only Dublin garden company that writes the weekly upkeep, in minutes, into every quote.",
+    sign: "Weekly upkeep in every quote.",
     tool: "A quote that shows the minutes of upkeep a week",
     ground: "#003c34",
     ink: "#fdf3f5",
@@ -41,6 +44,7 @@ export const PROJECTS: readonly Project[] = [
     trade: "Plumbing",
     place: "Minneapolis",
     sentence: "The only Minneapolis plumber that gives a 30-minute arrival window and shows the van on a map.",
+    sign: "30-minute window. Van on a map.",
     tool: "A booking that picks a half-hour window and shows the van",
     ground: "#071318",
     ink: "#eef3f3",
@@ -55,6 +59,7 @@ export const PROJECTS: readonly Project[] = [
     trade: "Electrical and EV",
     place: "Oakland",
     sentence: "The only Oakland electrician that meters what your panel already carries, for seven days, before anyone quotes a new one.",
+    sign: "Meter your panel before you buy.",
     tool: "An estimator that tells you whether your panel can stay",
     ground: "#0f0d12",
     ink: "#f4f1ec",
@@ -69,10 +74,11 @@ export const PROJECTS: readonly Project[] = [
     trade: "Mountaineering club",
     place: "Croatia",
     sentence: "A hiking club whose members publish their own trips, straight from Word.",
+    sign: "Trips, straight from Word.",
     tool: "An editor that takes a Word document and publishes it clean",
-    ground: "#16352b",
-    ink: "#f3f5ef",
-    accent: "#e9b949",
+    ground: "#f3f3f3",
+    ink: "#151515",
+    accent: "#c80000",
     liveUrl: "https://pd-aktivnatura.hr",
     year: 2026,
   },
@@ -83,10 +89,11 @@ export const PROJECTS: readonly Project[] = [
     trade: "Law firm",
     place: "Croatia",
     sentence: "A law firm's site in two languages that loads at once and sets no cookies.",
+    sign: "Two languages. No cookies.",
     tool: "Practice areas that lead straight to the right lawyer",
-    ground: "#12233b",
-    ink: "#f4f1ea",
-    accent: "#c9a25e",
+    ground: "#0a0a0a",
+    ink: "#f5f5f5",
+    accent: "#0047ff",
     liveUrl: "https://odvis.hr",
     year: 2026,
   },

@@ -1,0 +1,109 @@
+{
+ "obj-sign.webp": {
+  "width": 1600,
+  "height": 1200,
+  "transparent": true,
+  "visibleBoxPercent": {
+   "left": 24.5,
+   "top": 29.3,
+   "right": 84.3,
+   "bottom": 83
+  },
+  "coveragePercent": 26.3,
+  "kB": 116
+ },
+ "obj-tool.webp": {
+  "width": 1600,
+  "height": 1200,
+  "transparent": true,
+  "visibleBoxPercent": {
+   "left": 32,
+   "top": 12.3,
+   "right": 78.5,
+   "bottom": 89
+  },
+  "coveragePercent": 20.9,
+  "kB": 205
+ },
+ "obj-van.webp": {
+  "width": 1600,
+  "height": 1200,
+  "transparent": true,
+  "visibleBoxPercent": {
+   "left": 9.8,
+   "top": 23.3,
+   "right": 92,
+   "bottom": 81
+  },
+  "coveragePercent": 35.1,
+  "kB": 161
+ },
+ "s1-mid.webp": {
+  "width": 2560,
+  "height": 1440,
+  "transparent": true,
+  "visibleBoxPercent": {
+   "left": 4.5,
+   "top": 54.2,
+   "right": 92.3,
+   "bottom": 88
+  },
+  "coveragePercent": 21,
+  "kB": 176
+ },
+ "s1-near.webp": {
+  "width": 2560,
+  "height": 1440,
+  "transparent": true,
+  "visibleBoxPercent": {
+   "left": 0,
+   "top": 0,
+   "right": 100,
+   "bottom": 100
+  },
+  "coveragePercent": 25.8,
+  "kB": 446
+ },
+ "s1-scene.webp": {
+  "width": 2560,
+  "height": 1440,
+  "transparent": false,
+  "visibleBoxPercent": null,
+  "coveragePercent": null,
+  "kB": 76
+ },
+ "s5-mid.webp": {
+  "width": 2560,
+  "height": 1440,
+  "transparent": true,
+  "visibleBoxPercent": {
+   "left": 54.3,
+   "top": 21.3,
+   "right": 88.3,
+   "bottom": 84.9
+  },
+  "coveragePercent": 10.6,
+  "kB": 68
+ },
+ "s5-near.webp": {
+  "width": 2560,
+  "height": 1440,
+  "transparent": true,
+  "visibleBoxPercent": {
+   "left": 0,
+   "top": 9.3,
+   "right": 100,
+   "bottom": 100
+  },
+  "coveragePercent": 26.9,
+  "kB": 518
+ },
+ "s5-scene.webp": {
+  "width": 2560,
+  "height": 1440,
+  "transparent": false,
+  "visibleBoxPercent": null,
+  "coveragePercent": null,
+  "kB": 310
+ }
+}

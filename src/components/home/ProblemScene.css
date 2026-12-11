@@ -1,0 +1,108 @@
+.hm-prob-section {
+  position: relative;
+  min-height: 92svh;
+  display: grid;
+  align-items: center;
+  padding-block: clamp(96px, 14svh, 180px);
+  background: var(--ink);
+  color: var(--paper);
+  overflow: clip;
+  isolation: isolate;
+  --p: 0.5;
+}
+
+.hm-prob-ringField {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  pointer-events: none;
+  z-index: 0;
+  background: radial-gradient(
+    circle at 50% 50%,
+    rgb(0 72 25 / 0.52) 0%,
+    rgb(0 72 25 / 0.16) 36%,
+    transparent 68%
+  );
+}
+
+.hm-prob-quietRing {
+  width: min(72vw, 660px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  border: clamp(22px, 4.2vw, 54px) solid rgb(188 255 197 / 0.08);
+  transform: scale(calc(0.88 + var(--p) * 0.22));
+  will-change: transform;
+}
+
+.hm-prob-inner {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  gap: clamp(28px, 4.5svh, 52px);
+}
+
+.hm-prob-statement {
+  display: grid;
+  gap: clamp(6px, 1.2svh, 14px);
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: clamp(2.15rem, 1.15rem + 5.1vw, 5.75rem);
+  line-height: 0.94;
+  letter-spacing: -0.035em;
+  max-width: 15ch;
+}
+
+.hm-prob-line {
+  display: block;
+  will-change: transform;
+}
+
+.hm-prob-far {
+  color: var(--paper-70);
+  transform: translate3d(calc((var(--p) - 0.5) * -36px), 0, 0);
+}
+
+.hm-prob-mid {
+  color: var(--paper);
+  transform: translate3d(calc((var(--p) - 0.5) * 28px), 0, 0);
+}
+
+.hm-prob-near {
+  color: var(--mint);
+  transform: translate3d(calc((var(--p) - 0.5) * -22px), 0, 0);
+}
+
+.hm-prob-context {
+  font-size: clamp(1.06rem, 0.98rem + 0.45vw, 1.35rem);
+  line-height: 1.5;
+  color: var(--paper-70);
+  max-width: 42ch;
+}
+
+@media (max-width: 768px) {
+  .hm-prob-section {
+    min-height: 76svh;
+  }
+
+  .hm-prob-far {
+    transform: translate3d(calc((var(--p) - 0.5) * -14px), 0, 0);
+  }
+
+  .hm-prob-mid {
+    transform: translate3d(calc((var(--p) - 0.5) * 12px), 0, 0);
+  }
+
+  .hm-prob-near {
+    transform: translate3d(calc((var(--p) - 0.5) * -10px), 0, 0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hm-prob-quietRing,
+  .hm-prob-far,
+  .hm-prob-mid,
+  .hm-prob-near {
+    transform: none;
+  }
+}
