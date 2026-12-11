@@ -1,0 +1,59 @@
+/* ionie brand tokens. Source: brand/brand.json. Change the brand there first, then here. */
+@font-face { font-family: "Geomini"; src: url("/fonts/geomini-500.woff2") format("woff2"); font-weight: 500; font-display: swap; }
+@font-face { font-family: "Geomini"; src: url("/fonts/geomini-700.woff2") format("woff2"); font-weight: 700; font-display: swap; }
+@font-face { font-family: "Geomini"; src: url("/fonts/geomini-800.woff2") format("woff2"); font-weight: 800; font-display: swap; }
+@font-face { font-family: "Golos Text"; src: url("/fonts/golos-text-400.woff2") format("woff2"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "Golos Text"; src: url("/fonts/golos-text-500.woff2") format("woff2"); font-weight: 500; font-display: swap; }
+@font-face { font-family: "Golos Text"; src: url("/fonts/golos-text-600.woff2") format("woff2"); font-weight: 600; font-display: swap; }
+
+:root {
+  /* colour: one owner (Answer), ink, ground, three supports */
+  --answer: #1fd65f; /* the dot, call buttons, the ring light. Never text on Paper. */
+  --ink: #041307;
+  --paper: #f1f8f1;
+  --pine: #004819; /* deep sections */
+  --mint: #bcffc5; /* tints, type on Pine */
+  --leaf: #006426; /* green text and links on Paper */
+  --white: #ffffff;
+  --answer-50: #e5ffe8;
+  --answer-200: #99efa8;
+  --answer-400: #29c058;
+  --answer-500: #00a242;
+  --ink-70: rgb(4 19 7 / 0.7);
+  --ink-12: rgb(4 19 7 / 0.12);
+  --paper-70: rgb(241 248 241 / 0.72);
+  --paper-14: rgb(241 248 241 / 0.14);
+
+  /* gradients, as written in brand.json */
+  --gradient-ring-light: radial-gradient(circle at 50% 46%, #bcffc5 0%, #1fd65f 20%, #004819 58%, #041307 100%);
+  --gradient-daylight: linear-gradient(180deg, #f1f8f1 0%, #e5ffe8 60%, #bcffc5 100%);
+  --gradient-answer: linear-gradient(135deg, #00ddb5 0%, #1fd65f 48%, #99efa8 100%);
+  --gradient-pine: radial-gradient(circle at 84% 82%, rgb(31 214 95 / 0.55) 0%, transparent 26%), radial-gradient(circle at 24% 30%, #004819 0%, transparent 62%), #041307;
+  /* film grain: lay it over a gradient in a ::after at 20 to 32% opacity */
+  --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .55 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+
+  /* type */
+  --font-display: "Geomini", "Arial Black", system-ui, sans-serif;
+  --font-text: "Golos Text", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --display-tracking: -0.03em;
+  --step-mega: clamp(3.2rem, 1.2rem + 9.4vw, 11rem);
+  --step-5: clamp(2.6rem, 1.5rem + 5vw, 6rem);
+  --step-4: clamp(2.1rem, 1.5rem + 2.8vw, 4rem);
+  --step-3: clamp(1.6rem, 1.3rem + 1.4vw, 2.5rem);
+  --step-2: clamp(1.25rem, 1.12rem + 0.6vw, 1.6rem);
+  --step-1: clamp(1.06rem, 1rem + 0.3vw, 1.25rem);
+  --step-0: 1rem;
+  --step--1: 0.875rem;
+
+  /* space and shape */
+  --gutter: clamp(18px, 4vw, 56px);
+  --wrap: 1240px;
+  --section: clamp(72px, 10vw, 160px);
+  --radius: 14px;
+  --radius-l: 28px;
+  --pill: 999px;
+  --tap: 44px;
+  --shadow-soft: 0 1px 2px rgb(4 19 7 / 0.06), 0 12px 32px rgb(4 19 7 / 0.1), 0 40px 80px rgb(4 19 7 / 0.1);
+  --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+  --header-h: 68px;
+}

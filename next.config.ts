@@ -3,13 +3,26 @@ import type { NextConfig } from "next";
 const isCloudflareBuild = process.env.IONIE_CLOUDFLARE_BUILD === "1";
 
 const nextConfig: NextConfig = {
-  /** Old static-site URLs (frozen design) keep working: /privatnost.html and any .../index.html. */
+  /** The Croatian site and the /en tree are gone. Their addresses lead to the new English pages. */
   async redirects() {
-    return [
-      { source: "/privatnost.html", destination: "/privatnost", permanent: true },
-      { source: "/index.html", destination: "/", permanent: true },
-      { source: "/:path*/index.html", destination: "/:path*", permanent: true },
+    const moved: [string, string][] = [
+      ["/en", "/"],
+      ["/usluge", "/services"],
+      ["/en/usluge", "/services"],
+      ["/reference", "/work"],
+      ["/en/reference", "/work"],
+      ["/reference/:slug", "/work/:slug"],
+      ["/en/reference/:slug", "/work/:slug"],
+      ["/kontakt", "/contact"],
+      ["/en/kontakt", "/contact"],
+      ["/privatnost", "/privacy"],
+      ["/en/privatnost", "/privacy"],
+      ["/privatnost.html", "/privacy"],
+      ["/blog", "/"],
+      ["/blog/:path*", "/"],
+      ["/index.html", "/"],
     ];
+    return moved.map(([source, destination]) => ({ source, destination, permanent: true }));
   },
   cacheComponents: !isCloudflareBuild,
   partialPrefetching: !isCloudflareBuild,

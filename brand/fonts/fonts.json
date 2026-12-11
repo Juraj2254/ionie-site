@@ -1,0 +1,62 @@
+[
+  {
+    "family": "Geomini",
+    "id": "geomini",
+    "weight": 800,
+    "style": "normal",
+    "licence": "OFL-1.1",
+    "source": "https://github.com/google/fonts",
+    "ttf": "geomini-800.ttf",
+    "woff2": "geomini-800.woff2"
+  },
+  {
+    "family": "Geomini",
+    "id": "geomini",
+    "weight": 700,
+    "style": "normal",
+    "licence": "OFL-1.1",
+    "source": "https://github.com/google/fonts",
+    "ttf": "geomini-700.ttf",
+    "woff2": "geomini-700.woff2"
+  },
+  {
+    "family": "Geomini",
+    "id": "geomini",
+    "weight": 500,
+    "style": "normal",
+    "licence": "OFL-1.1",
+    "source": "https://github.com/google/fonts",
+    "ttf": "geomini-500.ttf",
+    "woff2": "geomini-500.woff2"
+  },
+  {
+    "family": "Golos Text",
+    "id": "golos-text",
+    "weight": 400,
+    "style": "normal",
+    "licence": "OFL-1.1",
+    "source": "https://github.com/google/fonts",
+    "ttf": "golos-text-400.ttf",
+    "woff2": "golos-text-400.woff2"
+  },
+  {
+    "family": "Golos Text",
+    "id": "golos-text",
+    "weight": 500,
+    "style": "normal",
+    "licence": "OFL-1.1",
+    "source": "https://github.com/google/fonts",
+    "ttf": "golos-text-500.ttf",
+    "woff2": "golos-text-500.woff2"
+  },
+  {
+    "family": "Golos Text",
+    "id": "golos-text",
+    "weight": 600,
+    "style": "normal",
+    "licence": "OFL-1.1",
+    "source": "https://github.com/google/fonts",
+    "ttf": "golos-text-600.ttf",
+    "woff2": "golos-text-600.woff2"
+  }
+]

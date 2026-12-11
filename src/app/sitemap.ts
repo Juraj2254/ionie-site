@@ -1,18 +1,8 @@
 import type { MetadataRoute } from "next";
 
-import { pages, pageUrl, type PagePath } from "@/config/seo";
+import { SITEMAP_PATHS } from "@/config/seo";
+import { SITE_ORIGIN } from "@/config/site";
 
-/** Croatian is the default. The noindex article templates stay out of the sitemap. */
 export default function sitemap(): MetadataRoute.Sitemap {
-  return (Object.keys(pages) as PagePath[]).flatMap((path) => {
-    const hrUrl = pageUrl(path, "hr");
-    if (path === "/blog") return [{ url: hrUrl }];
-
-    const enUrl = pageUrl(path, "en");
-    const languages = { hr: hrUrl, en: enUrl, "x-default": hrUrl };
-    return [
-      { url: hrUrl, alternates: { languages } },
-      { url: enUrl, alternates: { languages } },
-    ];
-  });
+  return SITEMAP_PATHS.map((path) => ({ url: `${SITE_ORIGIN}${path === "/" ? "" : path}` }));
 }

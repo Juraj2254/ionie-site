@@ -1,0 +1,115 @@
+{
+  "name": "ionie",
+  "descriptor": "3D motion websites that make the phone ring",
+  "place": "online, English-speaking service businesses",
+  "lang": "en",
+  "strategy": {
+    "audience": "Owners of service businesses whose next customer arrives by phone: trades, garden and home services, clinics, law offices. They already have a site. It looks like every other one in town and the phone stays quiet.",
+    "category": "web design studio",
+    "competitors": [
+      { "name": "Lusion", "colour": "#000000", "look": "black stage, white type, real-time 3D. Built for awards and global brands. No phone number in sight.", "source": "https://lusion.co" },
+      { "name": "Unseen Studio", "colour": "#efded9", "look": "blush ground, charcoal type, motion films for bold brands", "source": "https://unseen.co" },
+      { "name": "Hook Agency", "colour": "#c5f53f", "second": "#2d4bff", "look": "navy with lime buttons, condensed capitals, ROI dashboards for roofers. No motion.", "source": "https://hookagency.com" },
+      { "name": "Ard Agency", "colour": "#f05a28", "look": "white and orange, stock 3D cartoon builder, '7-Day Turnaround'", "source": "https://ardagency.com" },
+      { "name": "Blue Corona (RYNO)", "colour": "#1e5aa8", "look": "corporate blue and orange, home-services marketing at scale", "source": "https://www.bluecorona.com" },
+      { "name": "NeoDimensional", "colour": "#f5d90a", "look": "black with yellow buttons, serif italics, template pages per trade ('into ringing phones')", "source": "https://neodimensional.com" }
+    ],
+    "uniform": "Two camps. 3D studios are black stages with no way to call anyone. Trade agencies are navy or white with one loud button colour and stock pictures. Nobody does both.",
+    "onliness": "The only web studio that builds 3D motion websites for service businesses and designs every scroll to end in a phone call.",
+    "idea": "Every scroll ends in a call.",
+    "personality": ["plain, not technical", "shown, not claimed", "lively, not loud"],
+    "difference": [
+      "3D motion that sells: the depth and movement carry the argument down the page to the call button.",
+      "Brand first: every site starts from the one sentence that sets the business apart from the others in its town, measured against its real competitors.",
+      "One working tool on every site: an estimator, an arrival window, a quote that adds itself up. It answers the visitor's first question before they call.",
+      "Built for the phone: the call button is one thumb away at every point of the scroll, and the motion holds on a 320 px screen and steps aside for people who turn motion off.",
+      "Pictures made for the business, never stock.",
+      "Live in 7 days."
+    ],
+    "proof": [
+      "Three concept sites, each with a working tool: Fallow (upkeep minutes in the quote), Halfhour (arrival window and the van on a map), Headroom (panel load estimator)",
+      "Two client sites live: pd-aktivnatura.hr and odvis.hr"
+    ],
+    "promise": "Your site ends in a call."
+  },
+  "logo": {
+    "type": "symbol+wordmark",
+    "idea": "The o is a ring. The dot is the call coming in.",
+    "symbolIdea": "A heavy ring with one dot at its upper right, the ring bitten away around the dot. It is the o and the dot of the i from the name, the badge a phone shows when someone has called, and an ion: an atom with one particle leaving.",
+    "custom": "The name is outlined from Geomini 800, tracking -10. The o is not typed: it is the symbol, a true circle with the stem's weight, with the Answer dot set into its shoulder at the size of the i's own dot.",
+    "files": { "primary": "logo/primary.svg", "mono": "logo/mono.svg", "reversed": "logo/reversed.svg", "favicon": "logo/favicon.svg", "symbol": "logo/symbol.svg" },
+    "script": "build_logo.py",
+    "clearspace": "the height of the ring's hole on every side",
+    "minSize": 60,
+    "never": ["stretch it", "move, remove or recolour the dot in anything but Answer or the letters' own colour", "set the name in capitals", "type the name in a font in place of the drawn files", "tilt the ring"]
+  },
+  "colour": {
+    "palette": [
+      { "name": "Answer", "hex": "#1fd65f", "role": "brand", "share": 14, "use": "the dot, call buttons, the ring light, one flooded section a page" },
+      { "name": "Ink", "hex": "#041307", "role": "ink", "share": 18, "use": "type, the ring, dark plates" },
+      { "name": "Paper", "hex": "#f1f8f1", "role": "ground", "share": 50 },
+      { "name": "Pine", "hex": "#004819", "role": "support", "share": 10, "use": "deep sections, the footer" },
+      { "name": "Mint", "hex": "#bcffc5", "role": "support", "share": 5, "use": "tints, type on Pine, hover" },
+      { "name": "Leaf", "hex": "#006426", "role": "support", "share": 3, "use": "green text and links on Paper, where Answer is too pale to read" }
+    ],
+    "pairs": [
+      { "fg": "#041307", "bg": "#f1f8f1", "use": "text" },
+      { "fg": "#041307", "bg": "#1fd65f", "use": "text" },
+      { "fg": "#f1f8f1", "bg": "#041307", "use": "text" },
+      { "fg": "#1fd65f", "bg": "#041307", "use": "text" },
+      { "fg": "#f1f8f1", "bg": "#004819", "use": "text" },
+      { "fg": "#bcffc5", "bg": "#004819", "use": "text" },
+      { "fg": "#006426", "bg": "#f1f8f1", "use": "text" },
+      { "fg": "#041307", "bg": "#bcffc5", "use": "text" }
+    ],
+    "distance": "Answer is 16.5 from Hook Agency's lime, the nearest competitor colour, and 30 or more from the rest (under 16 counts as too close).",
+    "why": "Green is the colour a phone shows when a call can be answered. No studio in either camp uses it.",
+    "never": ["Answer as text on Paper (1.9:1): use Leaf", "a second accent hue", "violet or blue gradients"]
+  },
+  "type": {
+    "display": { "family": "Geomini", "weight": 800, "licence": "OFL-1.1", "files": ["fonts/geomini-800.ttf", "fonts/geomini-700.ttf", "fonts/geomini-500.ttf"], "tracking": "-0.03em", "case": "sentence", "chosenFrom": ["Geomini", "Geom", "Open Sauce Sans", "Murecho", "TASA Explorer", "Turkelton Two", "Gothic A1", "Changa", "Antonio", "Koh Santepheap", "Golos Text"], "why": "ionie has no letter with a feature to own (i, o, n, i, e), so width and weight do the work. Geomini's o is the closest to a true circle on the three sheets, so the ring replaces it without a seam, and its wide stance stands apart from the trade agencies' condensed capitals and the 3D studios' thin grotesks." },
+    "text": { "family": "Golos Text", "weight": 400, "licence": "OFL-1.1", "files": ["fonts/golos-text-400.ttf", "fonts/golos-text-500.ttf", "fonts/golos-text-600.ttf"] }
+  },
+  "gradients": [
+    { "name": "Ring light", "type": "radial", "centre": [50, 46], "stops": [{ "hex": "#bcffc5", "at": 0 }, { "hex": "#1fd65f", "at": 20 }, { "hex": "#004819", "at": 58 }, { "hex": "#041307", "at": 100 }], "grain": 0.3, "use": "dark hero plates and the last screen before the call" },
+    { "name": "Daylight", "type": "linear", "angle": 180, "stops": [{ "hex": "#f1f8f1", "at": 0 }, { "hex": "#e5ffe8", "at": 60 }, { "hex": "#bcffc5", "at": 100 }], "grain": 0.2, "use": "light grounds behind the miniatures" },
+    { "name": "Answer", "type": "linear", "angle": 135, "stops": [{ "hex": "#00ddb5", "at": 0 }, { "hex": "#1fd65f", "at": 48 }, { "hex": "#99efa8", "at": 100 }], "grain": 0.24, "use": "the flooded section, large call buttons" },
+    { "name": "Pine", "type": "mesh", "base": "#041307", "points": [{ "hex": "#004819", "x": 24, "y": 30, "size": 62 }, { "hex": "#1fd65f", "x": 84, "y": 82, "size": 26 }], "grain": 0.32, "use": "the footer, dark case-study plates" }
+  ],
+  "element": { "name": "The ring", "what": "A heavy ring that holds a picture, a number or a scene, with the Answer dot on its shoulder when something is live.", "rule": "One ring per screen. It stands straight, it is always a true circle, and the dot appears only where a call can be made." },
+  "voice": {
+    "tagline": "Motion that makes the phone ring.",
+    "principles": [
+      { "we": "Plain", "not": "Technical", "example": "Your site should make the phone ring." },
+      { "we": "Shown", "not": "Claimed", "example": "Scroll Halfhour yourself. The van moves." },
+      { "we": "Lively", "not": "Loud", "example": "One sentence, one tool, one button." }
+    ],
+    "lines": {
+      "headline": "Motion that makes the phone ring.",
+      "about": "ionie builds 3D motion websites for service businesses. Each one starts from the sentence that sets you apart and ends on a call button.",
+      "button": "Book a call",
+      "button2": "Get in touch",
+      "closed": "That did not send. Write to hello@ionie.io and we will answer today.",
+      "phone": "ionie. What does your business do, and who calls you today?"
+    },
+    "words": { "use": ["the phone rings", "call", "scroll", "one sentence", "a working tool", "in 7 days", "your town"], "never": ["solutions", "immersive experiences", "conversion-optimised", "elevate", "digital presence", "stunning", "cutting-edge", "WebGL", "we are passionate"] },
+    "rules": ["Say we, never a person's name.", "No prices on the site.", "Write for an owner who has never heard the word WebGL.", "Concept projects are labelled as concept projects. Client work is labelled as client work.", "No invented numbers, reviews or clients."]
+  },
+  "imagery": {
+    "idea": "Small trade worlds: a garden, a van at the kerb, a fuse board, built as tabletop miniatures in daylight. Each one has depth you can scroll through.",
+    "rule": "One trade per scene, built small, on a seamless ground, in soft daylight. One thing in every scene is Answer green. No stock offices, no laptops, no people posing.",
+    "model": "tool:picsart gemini-nano-banana-3",
+    "style": "Tabletop photograph of a handmade scale-model diorama, 50mm macro lens, soft overcast daylight from the upper left, shallow depth of field, matte painted card, balsa wood and felt, seamless pale mint paper backdrop, natural film grain, calm and exact, one small note of vivid green (#1fd65f)."
+  },
+  "site": { "repo": "Juraj2254/ionie-site", "branch": "v3/rebrand", "tokens": "src/styles/tokens.css" },
+  "review": { "blind": { "asked": "not run", "answers": "Lighter run: no brand board, no guidelines PDF, no blind test, no judge.", "matched": false } },
+  "assumed": [
+    "Direction chosen without waiting for the user: A, the ring, over B (the line, magenta, the last i standing on its dot) and C (the layers, teal). The sheet is .work/directions.png.",
+    "Audience: service businesses that win work by phone. The user's sentence was '3D motion web designs that convert into calls'; the five further differences in strategy.difference are proposals drawn from how the three concept sites were made.",
+    "'Live in 7 days' is carried over from the previous ionie brand, where it was the one approved time claim. Ard Agency also claims a 7-day turnaround, so it is a hygiene line, not the difference. Confirm it still holds for a 3D motion site.",
+    "No personal name and no prices on the site: carried over from the previous brand's rules.",
+    "Fallow, Halfhour and Headroom are concept projects with invented details. pd-aktivnatura.hr and odvis.hr are client sites.",
+    "No trademark search was done for the mark. The name stays.",
+    "The nearest competitor colour is 16.5 away, just over the 16 warning line. A deeper green (#12b76a, 24.4) was weighed and passed over: it reads as a software 'success' state, not as a phone's answer button."
+  ]
+}
