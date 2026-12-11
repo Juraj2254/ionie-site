@@ -9,6 +9,7 @@ const next = nextProject("odvis");
 
 export const metadata = pageMetadata({
   path: "/work/odvis",
+  image: "/og/odvis.jpg",
   title: `${current.name}, client work`,
   description: current.sentence,
 });

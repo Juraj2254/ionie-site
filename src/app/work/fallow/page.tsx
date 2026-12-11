@@ -9,6 +9,7 @@ const next = nextProject("fallow");
 
 export const metadata = pageMetadata({
   path: "/work/fallow",
+  image: "/og/fallow.jpg",
   title: "Fallow, concept project",
   description:
     "Concept project for a Dublin garden design firm whose quote writes the weekly upkeep in minutes beside the build.",

@@ -9,6 +9,7 @@ const next = nextProject("halfhour");
 
 export const metadata = pageMetadata({
   path: "/work/halfhour",
+  image: "/og/halfhour.jpg",
   title: "Halfhour, concept project",
   description:
     "Concept project for a Minneapolis plumbing firm offering a 30-minute arrival window and a live van route on a map.",

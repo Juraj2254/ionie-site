@@ -9,6 +9,7 @@ const next = nextProject("headroom");
 
 export const metadata = pageMetadata({
   path: "/work/headroom",
+  image: "/og/headroom.jpg",
   title: "Headroom, concept project",
   description:
     "Concept project for an Oakland electrical firm that meters a panel for seven days and shows spare amps before quoting an upgrade.",

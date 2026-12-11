@@ -32,6 +32,10 @@ const eslintConfig = defineConfig([
     "out/**",
     "build/**",
     "next-env.d.ts",
+    // build output of the Cloudflare and Vercel builds, and agents' screenshots
+    ".open-next/**",
+    ".vercel/**",
+    "shots/**",
   ]),
 ]);
 

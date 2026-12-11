@@ -23,16 +23,30 @@ export const SITEMAP_PATHS = [
   "/privacy",
 ] as const;
 
-/** Head tags for one page: `export const metadata = pageMetadata({ path: "/services", title: "Services", description: "…" })`. */
-export function pageMetadata({ path, title, description = SITE_DESCRIPTION }: { path: string; title?: string; description?: string }): Metadata {
+/**
+ * Head tags for one page: `export const metadata = pageMetadata({ path: "/services", title: "Services", description: "…" })`.
+ * `image` is the share picture, 1200 by 630, from `public/og/` (`node scripts/og.mjs` draws them). A case study passes its own.
+ */
+export function pageMetadata({
+  path,
+  title,
+  description = SITE_DESCRIPTION,
+  image = "/og/site.jpg",
+}: {
+  path: string;
+  title?: string;
+  description?: string;
+  image?: string;
+}): Metadata {
   const full = title ? `${title} | ionie` : "ionie: motion that makes the phone ring";
   const url = `${SITE_ORIGIN}${path === "/" ? "" : path}`;
+  const images = [{ url: `${SITE_ORIGIN}${image}`, width: 1200, height: 630, alt: full }];
   return {
     title: { absolute: full },
     description,
     alternates: { canonical: url },
-    openGraph: { type: "website", locale: "en_GB", siteName: "ionie", url, title: full, description },
-    twitter: { card: "summary_large_image", title: full, description },
+    openGraph: { type: "website", locale: "en_GB", siteName: "ionie", url, title: full, description, images },
+    twitter: { card: "summary_large_image", title: full, description, images },
   };
 }
 

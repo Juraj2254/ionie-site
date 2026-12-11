@@ -42,7 +42,8 @@ p { text-wrap: pretty; }
 @media (prefers-reduced-motion: no-preference) { .dot--live { animation: dot-ring 2.4s var(--ease) infinite; } }
 @keyframes dot-ring { 0% { box-shadow: 0 0 0 0 color-mix(in srgb, currentColor 55%, transparent); } 70%, 100% { box-shadow: 0 0 0 0.7em transparent; } }
 
-.link { color: var(--leaf); text-underline-offset: 0.2em; text-decoration-thickness: 1.5px; }
+/* the block padding gives an inline link a tap area of 24px or more without moving the line */
+.link { color: var(--leaf); padding-block: 0.3em; text-underline-offset: 0.2em; text-decoration-thickness: 1.5px; }
 .on-ink .link, .on-pine .link { color: var(--mint); }
 
 /* Header */

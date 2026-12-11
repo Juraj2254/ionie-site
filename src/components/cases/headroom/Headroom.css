@@ -1213,3 +1213,15 @@
     display: none;
   }
 }
+
+/* On the narrowest phones the three closing buttons share one width, so the address on the visit button fits. */
+@media (max-width: 420px) {
+  .hrm-visit-actions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .hrm-visit-actions .btn {
+    padding-inline: 14px;
+    font-size: 0.9375rem;
+  }
+}

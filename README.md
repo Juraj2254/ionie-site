@@ -2,7 +2,7 @@
 
 ionie.io, version 3. English only. Next.js 16 (App Router, TypeScript).
 
-Status: branch `v3/rebrand`. Nothing goes to `main` or to production without the owner's yes. `main` deploys to ionie.io through Cloudflare Workers Builds.
+Status: live on ionie.io since 2026-12-11. Work on a branch. Nothing goes to `main` or to production without the owner's yes. `main` deploys to ionie.io through Cloudflare Workers Builds.
 
 Read `AGENTS.md` first. It holds the brand in six lines, the rules that do not bend and the map of the folders.
 
@@ -57,6 +57,10 @@ It scrolls the page top to bottom and saves the frames as one sheet. Use it for 
 ## Styles
 
 A plain stylesheet beside each component, with one class prefix per area (`hm-`, `wk-`, `svs-`), or CSS Modules. Library components that more than one page uses live in `src/components/kit/`. `next.config.ts` keeps `*.module.css` out of the Tailwind loader. Without that, module class names come back empty.
+
+## Share pictures
+
+`public/og/` holds one picture for the site and one per project, 1200 by 630. `pageMetadata` in `src/config/seo.ts` uses `site.jpg` unless a page passes its own `image`. Draw them again with the site running: `node scripts/og.mjs`. Do that when the home scene, the logo or `src/content/work.ts` changes.
 
 ## Contact form
 
